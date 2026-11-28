@@ -16,9 +16,9 @@ Open http://localhost:4173
 
 ## Content sources
 
-Project write-ups and sample sites come from the public [SupportSide](https://github.com/NolenM93/SupportSide) repo (`projects/`, `demos/`, `homeschool-ai-scheduler`, `founder.html`) plus other public repositories under [NolenM93](https://github.com/NolenM93).
+Project write-ups and sample sites live in this repository (`projects/`, `demos/`, `homeschool-ai-scheduler`, `founder.html`) and draw on other public repositories under [NolenM93](https://github.com/NolenM93).
 
-Client work for Support Side Tech lives at [supportsidetech.com](https://supportsidetech.com).
+Freelance work is shown on this site. The contact email is nolenmillington9@gmail.com.
 
 The NetSuite SuiteScript project is a portfolio demo. It is not a live NetSuite deployment.
 
