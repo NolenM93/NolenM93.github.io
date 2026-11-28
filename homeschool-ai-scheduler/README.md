@@ -6,4 +6,4 @@ This GitHub Pages user site cannot run the Next.js app. The live product is:
 - Source: https://github.com/NolenM93/week-by-week-schedule
 - Write-up on this site: ../projects/homeschool-ai-scheduler.html
 
-An earlier Next.js scaffold also lives in the Support Side repo under `homeschool-ai-scheduler/`.
+This folder only redirects to the write-up. GitHub Pages cannot run the Next.js app.

@@ -1,5 +1,5 @@
-/* Ambient Galaga-style hero battle, ported from the public SupportSide
-   homepage scene. Labels are portfolio-themed. No sound. */
+/* Ambient Galaga-style hero battle for the portfolio hero.
+   Labels are portfolio-themed. No sound. */
 (function () {
   "use strict";
 
