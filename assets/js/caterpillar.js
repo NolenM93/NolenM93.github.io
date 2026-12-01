@@ -24,6 +24,7 @@
   var last = 0;
   var mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, inside: false };
   var segs = [];
+  var trailDir = { x: -1, y: 0 };
   var clickables = [];
   var scanClock = 0;
   var sprHead = null;
@@ -125,6 +126,7 @@
         vy: 0
       });
     }
+    canvas.__nmSegs = segs;
   }
 
   function resize() {
@@ -212,16 +214,42 @@
     seg.y += seg.vy;
   }
 
+  function unitOrTrail(dx, dy) {
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (d < 0.0001) {
+      return { x: trailDir.x, y: trailDir.y };
+    }
+    return { x: dx / d, y: dy / d };
+  }
+
   function constrain(a, b, dist) {
     var dx = b.x - a.x;
     var dy = b.y - a.y;
-    var d = Math.sqrt(dx * dx + dy * dy) || 0.0001;
-    if (d > dist) {
-      var f = (d - dist) / d;
-      b.x -= dx * f * 0.55;
-      b.y -= dy * f * 0.55;
-      b.vx -= dx * f * 0.12;
-      b.vy -= dy * f * 0.12;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (d < 0.0001) {
+      b.x = a.x - trailDir.x * dist;
+      b.y = a.y - trailDir.y * dist;
+      b.vx = 0;
+      b.vy = 0;
+      return;
+    }
+    var f = (d - dist) / d;
+    b.x -= dx * f;
+    b.y -= dy * f;
+    var ux = dx / d;
+    var uy = dy / d;
+    var radial = b.vx * ux + b.vy * uy;
+    b.vx -= ux * radial;
+    b.vy -= uy * radial;
+  }
+
+  function holdSpacing(space) {
+    var pass;
+    var i;
+    for (pass = 0; pass < 3; pass += 1) {
+      for (i = 1; i < segs.length; i += 1) {
+        constrain(segs[i - 1], segs[i], space);
+      }
     }
   }
 
@@ -248,17 +276,23 @@
 
     spring(head, targetX, targetY, 0.26, 0.72);
 
+    var toMouseX = mouse.x - head.x;
+    var toMouseY = mouse.y - head.y;
+    if (Math.hypot(toMouseX, toMouseY) > 1.5 || Math.hypot(head.vx, head.vy) > 0.4) {
+      var dir = unitOrTrail(head.vx !== 0 || head.vy !== 0 ? head.vx : toMouseX, head.vy !== 0 || head.vx !== 0 ? head.vy : toMouseY);
+      trailDir.x = dir.x;
+      trailDir.y = dir.y;
+    }
+
     var i;
     for (i = 1; i < segs.length; i += 1) {
       var prev = segs[i - 1];
       var seg = segs[i];
       var space = SPACING + stretch * 8 * (i < 3 ? 1 : 0.4);
-      var dx = prev.x - seg.x;
-      var dy = prev.y - seg.y;
-      var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-      spring(seg, prev.x - (dx / dist) * space, prev.y - (dy / dist) * space, 0.3, 0.68);
-      constrain(prev, seg, space + 6);
+      var follow = unitOrTrail(prev.x - seg.x, prev.y - seg.y);
+      spring(seg, prev.x - follow.x * space, prev.y - follow.y * space, 0.3, 0.68);
     }
+    holdSpacing(SPACING);
 
     var idle = 1 / (1 + Math.hypot(head.vx, head.vy) * 0.12);
     var now = performance.now() / 1000;
@@ -267,13 +301,12 @@
       var s = segs[i];
       var px = n.x - s.x;
       var py = n.y - s.y;
-      var plen = Math.sqrt(px * px + py * py) || 1;
-      var wx = -py / plen;
-      var wy = px / plen;
+      var side = unitOrTrail(-py, px);
       var amp = 2.1 * idle;
-      s.x += wx * Math.sin(now * 7 + i * 0.85) * amp * dt * 60 * 0.04;
-      s.y += wy * Math.sin(now * 7 + i * 0.85) * amp * dt * 60 * 0.04;
+      s.x += side.x * Math.sin(now * 7 + i * 0.85) * amp * dt * 60 * 0.04;
+      s.y += side.y * Math.sin(now * 7 + i * 0.85) * amp * dt * 60 * 0.04;
     }
+    holdSpacing(SPACING);
   }
 
   function drawSpr(spr, x, y, scale, angle) {
