@@ -1,4 +1,4 @@
-// Camper Island prototype v3: pre-rendered orbit frames, drag to spin, depth parallax in WebGL2.
+// Camper Island prototype v4: pre-rendered orbit frames, drag to spin, in WebGL2. No pointer parallax: the picture never warps on mouse move.
 // Rule of this renderer: a frame is only ever drawn after it is fully decoded. If the frame we need
 // is not ready, we hold the last good image instead of drawing something blank or far away.
 import { TRACK } from './track-data.js';
@@ -50,10 +50,9 @@ function boot() {
   const fs = `#version 300 es
     precision highp float;
     in vec2 vS; out vec4 o;
-    uniform sampler2D uA, uB, uStill, uDepth;
-    uniform float uMix, uStillMix, uStrength, uFade, uSharpF, uSharpS;
-    uniform vec2 uC, uS, uPar, uGrid, uTA, uTB;
-    float dep(vec2 uv, vec2 tile){ vec2 u = clamp(uv, 0.01, 0.99); return texture(uDepth, (tile + u) / uGrid).r; }
+    uniform sampler2D uA, uB, uStill;
+    uniform float uMix, uStillMix, uFade, uSharpF, uSharpS;
+    uniform vec2 uC, uS;
     vec3 sharp(sampler2D t, vec2 uv, float k){
       vec2 px = 1.0 / vec2(textureSize(t, 0));
       vec3 c = texture(t, uv).rgb;
@@ -65,8 +64,7 @@ function boot() {
     void main(){
       vec2 s = vec2(vS.x, 1.0 - vS.y);
       vec2 uv = uC + (s - 0.5) * uS;
-      float d = mix(dep(uv, uTA), dep(uv, uTB), uMix);
-      vec2 uv2 = uv + uPar * (d - 0.45) * uStrength;
+      vec2 uv2 = uv; // no per-pixel displacement: pointer movement never warps the picture
       vec3 col;
       if (uStillMix > 0.999) {
         col = sharp(uStill, uv2, uSharpS);
@@ -90,8 +88,8 @@ function boot() {
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const n of ['uA', 'uB', 'uStill', 'uDepth', 'uMix', 'uStillMix', 'uStrength', 'uFade', 'uSharpF', 'uSharpS', 'uC', 'uS', 'uPar', 'uGrid', 'uTA', 'uTB']) U[n] = gl.getUniformLocation(prog, n);
-  gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uStill, 2); gl.uniform1i(U.uDepth, 3);
+  const U = {}; for (const n of ['uA', 'uB', 'uStill', 'uMix', 'uStillMix', 'uFade', 'uSharpF', 'uSharpS', 'uC', 'uS']) U[n] = gl.getUniformLocation(prog, n);
+  gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uStill, 2);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
 
@@ -182,13 +180,11 @@ function boot() {
 
   // ---------- stills ----------
   let stillTex = blank, stillReady = false;
-  let underTex = null, underDepthTex = null, underData = false;
-  let depthTex = blank;
+  let underTex = null, underData = false;
   async function fetchBitmap(u) { const r = await fget(u); return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none' }); }
   async function loadStill() {
     const bm = await fetchBitmap(SET.still);
     stillTex = texFromBitmap(bm); bm.close(); stillReady = true; dirty = true;
-    const dep = await fetchBitmap('media/depth-atlas.webp'); depthTex = texFromBitmap(dep); dep.close();
     // on dense screens fetch the larger still and swap it in, same picture, more pixels
     if (!phone && canvas.width > 1750) {
       fetchBitmap(MANIFEST.stillHi).then((hi) => { const t = texFromBitmap(hi); hi.close(); stillTex = t; dirty = true; }).catch(() => {});
@@ -196,8 +192,8 @@ function boot() {
   }
   let under = null;
   function loadUnder() {
-    if (!under) under = Promise.all([fetchBitmap(phone ? 'media/underwater-m.webp' : 'media/underwater.webp'), fetchBitmap('media/underwater-depth.webp')]).then(([a, d]) => {
-      underTex = texFromBitmap(a); underDepthTex = texFromBitmap(d); a.close(); d.close(); underData = true; dirty = true;
+    if (!under) under = fetchBitmap(phone ? 'media/underwater-m.webp' : 'media/underwater.webp').then((a) => {
+      underTex = texFromBitmap(a); a.close(); underData = true; dirty = true;
     });
     return under;
   }
@@ -208,7 +204,6 @@ function boot() {
   let dragging = false, sm = 1; // sm: how much of the sharp still is mixed in
   let lastInteract = performance.now();
   const view = { cx: 0.5, cy: 0.5, z: 1 };
-  const par = { x: 0, y: 0, tx: 0, ty: 0, lastMove: 0 };
   let dirty = true, busy = false, hold = false, userActed = false;
   let W = innerWidth, H = innerHeight;
   const tall = () => W / H < 0.9;
@@ -266,12 +261,11 @@ function boot() {
   let frameNo = 0;
   function updateLabels() {
     const e = effective(); const small = smallMQ.matches;
-    const pk = (par.x * 0.25 * 0.012) / e.sx * W;
     for (const id in spots) {
       const s = spots[id];
       if (s.mode !== mode) { s.el.hidden = true; s.hid = undefined; s.line.style.display = s.dot.style.display = 'none'; continue; }
       const sp = spotPos(id);
-      let [ax, ay] = toScreen(sp.p, e); ax -= pk;
+      let [ax, ay] = toScreen(sp.p, e);
       if (!s.size || frameNo % 90 === 0) s.size = [s.el.offsetWidth || s.size?.[0] || 80, s.el.offsetHeight || s.size?.[1] || 42];
       const o = OFF[id][small ? 'm' : 'd'];
       let lx = ax + o[0], ly = ay + o[1];
@@ -348,7 +342,6 @@ function boot() {
       down.cap = true; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} lastX = down.x; lastT = performance.now();
     }
     if (e.pointerType === 'mouse') {
-      par.tx = (e.clientX / W) * 2 - 1; par.ty = (e.clientY / H) * 2 - 1; par.lastMove = performance.now();
       if (!down) { const id = hitTest(e.clientX, e.clientY); stage.classList.toggle('hovering', !!id); for (const k in spots) spots[k].el.classList.toggle('is-hot', k === id); if (id) touch(); }
     }
     if (!down || !dragging) return;
@@ -381,10 +374,6 @@ function boot() {
   document.getElementById('labels').addEventListener('pointerup', endDrag);
   document.getElementById('labels').addEventListener('pointercancel', endDrag);
   canvas.addEventListener('pointerleave', () => { stage.classList.remove('hovering'); });
-  addEventListener('deviceorientation', (e) => {
-    if (e.gamma == null) return;
-    par.tx = clamp(e.gamma / 25, -1, 1); par.ty = clamp((e.beta - 45) / 25, -1, 1); par.lastMove = performance.now();
-  });
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closePanel();
     if (mode === 'island' && !panelOpen() && document.activeElement === document.body) {
@@ -533,8 +522,7 @@ function boot() {
   function render() {
     const e = effective();
     gl.viewport(0, 0, canvas.width, canvas.height);
-    const strength = reduced ? 0 : (smallMQ.matches ? 0.008 : 0.012);
-    let stillTexUse, mix = 0, effStill, ta = [0, 0], tb = [0, 0], grid = [1, 1], dTex, sharpF = 0.3, sharpS = 0.12;
+    let stillTexUse, mix = 0, effStill, sharpF = 0.3, sharpS = 0.12;
     if (mode === 'island') {
       const q = clamp(pos, 0, LAST); const a = Math.floor(q), b = Math.min(LAST, a + 1);
       effStill = sm * clamp(1 - q / 0.6, 0, 1);
@@ -549,22 +537,18 @@ function boot() {
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, blank);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, blank);
       }
-      stillTexUse = stillTex; dTex = depthTex; grid = [16, 10];
-      ta = [a % 16, Math.floor(a / 16)]; tb = [b % 16, Math.floor(b / 16)];
+      stillTexUse = stillTex;
     } else {
       if (!underData) return false;
-      effStill = 1; stillTexUse = underTex; dTex = underDepthTex; sharpS = 0.1;
+      effStill = 1; stillTexUse = underTex; sharpS = 0.1;
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, blank);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, blank);
     }
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, stillTexUse);
-    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, dTex);
     gl.uniform1f(U.uMix, mix); gl.uniform1f(U.uStillMix, effStill);
-    gl.uniform1f(U.uStrength, strength); gl.uniform1f(U.uFade, tall() ? 0.16 : 0);
+    gl.uniform1f(U.uFade, tall() ? 0.16 : 0);
     gl.uniform1f(U.uSharpF, sharpF); gl.uniform1f(U.uSharpS, sharpS);
     gl.uniform2f(U.uC, e.cx, e.cy); gl.uniform2f(U.uS, e.sx, e.sy);
-    gl.uniform2f(U.uPar, par.x, par.y * 0.6);
-    gl.uniform2f(U.uGrid, grid[0], grid[1]); gl.uniform2f(U.uTA, ta[0], ta[1]); gl.uniform2f(U.uTB, tb[0], tb[1]);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (PROBE) {
       let lum = 0, al = 255; const w = canvas.width, h = canvas.height;
@@ -646,11 +630,6 @@ function boot() {
         tween(clamp(500 + s * 22, 900, 2400), (k) => { target = lerp(s, 0, k); }, ease, 'home');
       }
     }
-    // parallax: follows the pointer, otherwise drifts very slowly
-    let tx = par.tx, ty = par.ty;
-    if (reduced) { tx = 0; ty = 0; }
-    else if (now - par.lastMove > 2500) { tx = Math.sin(tClock * 0.4) * 0.45; ty = Math.cos(tClock * 0.31) * 0.3; }
-    if (Math.abs(par.x - tx) > 0.0005 || Math.abs(par.y - ty) > 0.0005) { par.x = lerp(par.x, tx, damp(3.2, dt)); par.y = lerp(par.y, ty, damp(3.2, dt)); dirty = true; }
     if (mode === 'island' && tall() && !panelOpen() && !busy) { const hx = islandX(pos); if (Math.abs(view.cx - hx) > 0.0004) { view.cx = lerp(view.cx, hx, damp(4, dt)); dirty = true; } }
     // when nothing but the slow drift is moving, draw every other tick
     const restOnly = !dragging && !tweens.length && Math.abs(pos - target) < 0.01 && mode === 'island' && sm >= 0.999;
