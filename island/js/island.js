@@ -97,7 +97,7 @@ function boot() {
     for (let k = 0; k <= div; k++) { const w = wanted[Math.round((k / div) * (wanted.length - 1))]; if (!seen.has(w)) { seen.add(w); order.push(w); } }
   }
   for (const w of wanted) if (!seen.has(w)) order.push(w);
-  function loadImg(src) { return new Promise((res, rej) => { const im = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im)); im.onerror = rej; im.src = src; }); }
+  function loadImg(src) { return new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im)); im.onerror = rej; im.src = src; }); }
   let loadedCount = 0;
   const progress = document.getElementById('progress');
   async function loadFrame(i) {
