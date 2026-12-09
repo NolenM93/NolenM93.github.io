@@ -12,8 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/island.css" />
-  <link rel="preload" as="image" href="media/frames/d/000.webp" media="(min-width: 761px)" />
-  <link rel="preload" as="image" href="media/frames/m/000.webp" media="(max-width: 760px)" />
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="media/still-1600.webp" />
 </head>
 <body class="plain">
   <script>
@@ -21,7 +20,7 @@
       var b = document.body;
       var wantPlain = /[?&]plain\b/.test(location.search);
       var ok = false;
-      try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+      try { var c = document.createElement('canvas'); ok = !!c.getContext('webgl2'); } catch (e) {}
       if (ok && !wantPlain) {
         b.className = 'booting';
         setTimeout(function () { if (!window.__islandReady) { b.className = 'plain'; } }, 15000);

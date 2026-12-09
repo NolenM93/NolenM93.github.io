@@ -1,5 +1,8 @@
-// Camper Island prototype: pre-rendered orbit frames, drag to spin, depth parallax in WebGL.
+// Camper Island prototype v3: pre-rendered orbit frames, drag to spin, depth parallax in WebGL2.
+// Rule of this renderer: a frame is only ever drawn after it is fully decoded. If the frame we need
+// is not ready, we hold the last good image instead of drawing something blank or far away.
 import { TRACK } from './track-data.js';
+import { MANIFEST } from '../media/manifest.js';
 
 const body = document.body;
 if (body.className !== 'booting') {
@@ -9,166 +12,224 @@ if (body.className !== 'booting') {
 }
 
 function boot() {
+  const PROBE = /[?&]probe\b/.test(location.search);
+  const TRACE = /[?&]trace\b/.test(location.search);
+  const trace = [];
   const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = reduceMQ.matches;
   const smallMQ = matchMedia('(max-width: 760px)');
-  const phoneFrames = smallMQ.matches;
+  const phone = smallMQ.matches;
   const coarse = matchMedia('(pointer: coarse)').matches;
   if (coarse) document.querySelector('.hint-text').textContent = 'drag to rotate, tap anything';
 
-  const N = TRACK.n; // frames in the orbit (75)
+  const N = TRACK.n; // 149 frames
   const LAST = N - 1;
-  const FRAME_DIR = phoneFrames ? 'media/frames/m/' : 'media/frames/d/';
-  const STEP = phoneFrames ? 2 : 1; // phones load every other frame
-  const pad = (i) => String(i).padStart(3, '0');
+  const SET = phone ? MANIFEST.m : MANIFEST.d;
+  const FW = SET.w, FH = SET.h;
+  const POOL = 10; // GPU textures kept for frames
+  const AHEAD = phone ? 16 : 18, BEHIND = phone ? 6 : 8; // decoded bitmaps kept around the view
+  const MAXDEC = 3; // parallel decodes
+  const MAXV = phone ? 90 : 110; // fastest the picture may spin, frames per second
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const easeIn = (t) => t * t * t;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
+  const damp = (rate, dt) => 1 - Math.exp(-rate * dt);
 
-  // ---------- WebGL ----------
+  // ---------- WebGL2 ----------
   const stage = document.getElementById('stage');
   const canvas = document.createElement('canvas');
   stage.appendChild(canvas);
-  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
-  if (!gl) throw new Error('no webgl');
-  const vs = 'attribute vec2 p; varying vec2 vS; void main(){ vS = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
-  const fs = `precision mediump float;
-    varying vec2 vS;
-    uniform sampler2D uA, uB, uDA, uDB;
-    uniform float uMix, uStrength, uFade;
-    uniform vec2 uC, uS, uPar;
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
+  if (!gl) throw new Error('no webgl2');
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); body.className = 'plain'; });
+
+  const vs = `#version 300 es
+    in vec2 p; out vec2 vS;
+    void main(){ vS = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+  const fs = `#version 300 es
+    precision highp float;
+    in vec2 vS; out vec4 o;
+    uniform sampler2D uA, uB, uStill, uDepth;
+    uniform float uMix, uStillMix, uStrength, uFade, uSharpF, uSharpS;
+    uniform vec2 uC, uS, uPar, uGrid, uTA, uTB;
+    float dep(vec2 uv, vec2 tile){ vec2 u = clamp(uv, 0.01, 0.99); return texture(uDepth, (tile + u) / uGrid).r; }
+    vec3 sharp(sampler2D t, vec2 uv, float k){
+      vec2 px = 1.0 / vec2(textureSize(t, 0));
+      vec3 c = texture(t, uv).rgb;
+      if (k <= 0.0) return c;
+      vec3 b = 0.25 * (texture(t, uv + vec2(px.x, 0.0)).rgb + texture(t, uv - vec2(px.x, 0.0)).rgb
+                     + texture(t, uv + vec2(0.0, px.y)).rgb + texture(t, uv - vec2(0.0, px.y)).rgb);
+      return c + (c - b) * k;
+    }
     void main(){
       vec2 s = vec2(vS.x, 1.0 - vS.y);
       vec2 uv = uC + (s - 0.5) * uS;
-      float d = mix(texture2D(uDA, uv).r, texture2D(uDB, uv).r, uMix);
+      float d = mix(dep(uv, uTA), dep(uv, uTB), uMix);
       vec2 uv2 = uv + uPar * (d - 0.45) * uStrength;
-      vec3 col = mix(texture2D(uA, uv2).rgb, texture2D(uB, uv2).rgb, uMix);
+      vec3 col;
+      if (uStillMix > 0.999) {
+        col = sharp(uStill, uv2, uSharpS);
+      } else {
+        vec3 f = sharp(uA, uv2, uSharpF);
+        if (uMix > 0.001) f = mix(f, sharp(uB, uv2, uSharpF), uMix);
+        col = uStillMix < 0.001 ? f : mix(f, sharp(uStill, uv2, uSharpS), uStillMix);
+      }
       float a = 1.0;
       if (uFade > 0.0) {
         a = smoothstep(0.0, uFade, uv.y) * (1.0 - smoothstep(1.0 - uFade * 0.6, 1.0, uv.y));
         a *= smoothstep(0.0, 0.015, uv.x) * (1.0 - smoothstep(0.985, 1.0, uv.x));
       }
-      gl_FragColor = vec4(col, a);
+      o = vec4(clamp(col, 0.0, 1.0) * a, a);
     }`;
   function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
-  gl.useProgram(prog);
+  gl.useProgram(prog); // compiled once, never recompiled
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const n of ['uA', 'uB', 'uDA', 'uDB', 'uMix', 'uStrength', 'uFade', 'uC', 'uS', 'uPar']) U[n] = gl.getUniformLocation(prog, n);
-  gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uDA, 2); gl.uniform1i(U.uDB, 3);
-  function mkTex() {
+  const U = {}; for (const n of ['uA', 'uB', 'uStill', 'uDepth', 'uMix', 'uStillMix', 'uStrength', 'uFade', 'uSharpF', 'uSharpS', 'uC', 'uS', 'uPar', 'uGrid', 'uTA', 'uTB']) U[n] = gl.getUniformLocation(prog, n);
+  gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uStill, 2); gl.uniform1i(U.uDepth, 3);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+
+  function newTex() {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([200, 160, 160]));
     return t;
   }
-  // two slots for colour frames, two for depth; each remembers which key it holds
-  const slots = [{ t: mkTex(), key: null }, { t: mkTex(), key: null }];
-  const dslots = [{ t: mkTex(), key: null }, { t: mkTex(), key: null }];
-  function bindPair(pool, unitBase, keyA, imgA, keyB, imgB) {
-    // make sure keyA and keyB are each in a slot, reusing what is already uploaded
-    let sa = pool.find((s) => s.key === keyA);
-    let sb = pool.find((s) => s.key === keyB && s !== sa);
-    if (!sa) { sa = pool.find((s) => s !== sb); upload(sa, keyA, imgA); }
-    if (keyB === keyA) sb = sa;
-    else if (!sb) { sb = pool.find((s) => s !== sa); upload(sb, keyB, imgB); }
-    gl.activeTexture(gl.TEXTURE0 + unitBase); gl.bindTexture(gl.TEXTURE_2D, sa.t);
-    gl.activeTexture(gl.TEXTURE0 + unitBase + 1); gl.bindTexture(gl.TEXTURE_2D, sb.t);
-  }
-  function upload(slot, key, img) {
-    gl.bindTexture(gl.TEXTURE_2D, slot.t);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-    slot.key = key;
-  }
+  function texFromBitmap(bm) { const t = newTex(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bm); return t; }
+  // frame pool: fixed-size immutable textures, reused with texSubImage2D (no reallocation, no flicker)
+  const pool = [];
+  for (let i = 0; i < POOL; i++) { const t = newTex(); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, FW, FH); pool.push({ t, frame: -1, used: 0 }); }
+  const blank = newTex(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([180, 150, 150, 255]));
+  let useClock = 0; let uploads = 0, holds = 0;
 
-  // ---------- loading ----------
-  const frames = new Array(N).fill(null); // {img, depth} once both are decoded
-  const wanted = []; for (let i = 0; i < N; i += STEP) wanted.push(i); if (wanted[wanted.length - 1] !== LAST) wanted.push(LAST);
-  // coarse to fine order, so a rough spin works early
-  const order = []; const seen = new Set();
-  for (let div = 1; div <= 128 && order.length < wanted.length; div *= 2) {
-    for (let k = 0; k <= div; k++) { const w = wanted[Math.round((k / div) * (wanted.length - 1))]; if (!seen.has(w)) { seen.add(w); order.push(w); } }
-  }
-  for (const w of wanted) if (!seen.has(w)) order.push(w);
-  function loadImg(src) { return new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im)); im.onerror = rej; im.src = src; }); }
-  let loadedCount = 0;
+  // ---------- decoded frame storage ----------
+  const blobs = new Array(N).fill(null);   // compressed bytes, kept for every loaded frame (small)
+  const bitmaps = new Array(N).fill(null); // decoded ImageBitmaps, only a window around the view
+  const decoding = new Set();
+  let loadedMax = -1; // highest index such that 0..index are all downloaded
+  let packsDone = 0;
   const progress = document.getElementById('progress');
-  async function loadFrame(i) {
-    const [img, depth] = await Promise.all([loadImg(FRAME_DIR + pad(i) + '.webp'), loadImg('media/depth/' + pad(i) + '.webp')]);
-    frames[i] = { img, depth }; loadedCount++;
-    const pct = Math.round((loadedCount / wanted.length) * 100);
-    progress.firstElementChild.textContent = `Loading the spin ${pct}%`;
-    progress.classList.toggle('done', loadedCount >= wanted.length);
-    dirty = true;
+  // fetch with two retries, so one dropped request never leaves a hole in the spin
+  async function fget(u) {
+    for (let k = 0; ; k++) {
+      try { const r = await fetch(u); if (!r.ok) throw new Error(u); return r; } catch (e) { if (k >= 2) throw e; await new Promise((res) => setTimeout(res, 400 * (k + 1))); }
+    }
+  }
+  async function loadPacks() {
+    const packs = SET.packs; let next = 0;
+    const worker = async () => {
+      while (next < packs.length) {
+        const pk = packs[next++];
+        try {
+          const buf = await (await fget(pk.u)).arrayBuffer();
+          let off = 0;
+          for (let k = 0; k < pk.len.length; k++) { blobs[pk.first + k] = new Blob([buf.slice(off, off + pk.len[k])], { type: 'image/webp' }); off += pk.len[k]; }
+        } catch (e) { console.warn('pack failed', pk.u); }
+        packsDone++;
+        while (loadedMax + 1 < N && blobs[loadedMax + 1]) loadedMax++;
+        progress.firstElementChild.textContent = `Loading the spin ${Math.round((packsDone / packs.length) * 100)}%`;
+        progress.classList.toggle('done', packsDone >= packs.length);
+      }
+    };
+    // in order, two at a time, so the spin range grows from the still outward
+    await Promise.all([worker(), worker()]);
+  }
+  function manageBitmaps(center, dirn) {
+    const c = Math.round(center);
+    const lo = Math.max(0, c - (dirn >= 0 ? BEHIND : AHEAD)), hi = Math.min(LAST, c + (dirn >= 0 ? AHEAD : BEHIND));
+    for (let i = 0; i < N; i++) {
+      if (bitmaps[i] && (i < lo - 3 || i > hi + 3)) { bitmaps[i].close(); bitmaps[i] = null; }
+    }
+    if (decoding.size >= MAXDEC) return;
+    const order = []; for (let i = lo; i <= hi; i++) if (blobs[i] && !bitmaps[i] && !decoding.has(i)) order.push(i);
+    order.sort((a, b) => Math.abs(a - center) - Math.abs(b - center));
+    for (const i of order) {
+      if (decoding.size >= MAXDEC) break;
+      decoding.add(i);
+      createImageBitmap(blobs[i], { premultiplyAlpha: 'none' }).then((bm) => {
+        decoding.delete(i);
+        if (Math.abs(i - pos) > AHEAD + BEHIND + 6) bm.close(); else bitmaps[i] = bm;
+        dirty = true;
+      }).catch(() => { decoding.delete(i); });
+    }
+  }
+  function slotFor(i, keep) {
+    let s = pool.find((x) => x.frame === i);
+    if (!s) {
+      s = null;
+      for (const x of pool) { if (x.frame === keep) continue; if (!s || x.used < s.used) s = x; }
+      gl.bindTexture(gl.TEXTURE_2D, s.t);
+      const u0 = PROBE ? performance.now() : 0;
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, bitmaps[i]);
+      if (PROBE) probe.up.push(performance.now() - u0);
+      s.frame = i; uploads++;
+    }
+    s.used = ++useClock;
+    return s;
+  }
+  const hasBitmap = (i) => !!bitmaps[i] || !!pool.find((x) => x.frame === i);
+  function showable(p) {
+    const a = Math.floor(p), b = Math.min(LAST, a + 1);
+    return a >= 0 && a <= LAST && (bitmaps[a] || poolHas(a)) && (a === b || bitmaps[b] || poolHas(b));
+  }
+  const poolHas = (i) => pool.some((x) => x.frame === i);
+
+  // ---------- stills ----------
+  let stillTex = blank, stillReady = false;
+  let underTex = null, underDepthTex = null, underData = false;
+  let depthTex = blank;
+  async function fetchBitmap(u) { const r = await fget(u); return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none' }); }
+  async function loadStill() {
+    const bm = await fetchBitmap(SET.still);
+    stillTex = texFromBitmap(bm); bm.close(); stillReady = true; dirty = true;
+    const dep = await fetchBitmap('media/depth-atlas.webp'); depthTex = texFromBitmap(dep); dep.close();
+    // on dense screens fetch the larger still and swap it in, same picture, more pixels
+    if (!phone && canvas.width > 1750) {
+      fetchBitmap(MANIFEST.stillHi).then((hi) => { const t = texFromBitmap(hi); hi.close(); stillTex = t; dirty = true; }).catch(() => {});
+    }
   }
   let under = null;
   function loadUnder() {
-    if (!under) under = Promise.all([loadImg(phoneFrames ? 'media/underwater-m.webp' : 'media/underwater.webp'), loadImg('media/underwater-depth.webp')]).then(([img, depth]) => { underData = { img, depth }; dirty = true; return underData; });
-    return under;
-  }
-  async function loadAll() {
-    const queue = order.slice(1); let active = 0;
-    await new Promise((done) => {
-      const next = () => {
-        if (!queue.length && active === 0) return done();
-        while (active < 4 && queue.length) {
-          const i = queue.shift(); active++;
-          loadFrame(i).catch(() => {}).finally(() => { active--; next(); });
-        }
-      };
-      next();
+    if (!under) under = Promise.all([fetchBitmap(phone ? 'media/underwater-m.webp' : 'media/underwater.webp'), fetchBitmap('media/underwater-depth.webp')]).then(([a, d]) => {
+      underTex = texFromBitmap(a); underDepthTex = texFromBitmap(d); a.close(); d.close(); underData = true; dirty = true;
     });
-    loadUnder();
-  }
-  function nearestLoaded(pos) {
-    let a = Math.floor(pos), b = Math.ceil(pos);
-    while (a > 0 && !frames[a]) a--;
-    while (b < LAST && !frames[b]) b++;
-    if (!frames[a]) a = b; if (!frames[b]) b = a;
-    return [a, b];
+    return under;
   }
 
   // ---------- state ----------
   let mode = 'island';
-  let pos = 0; // fractional frame index
-  let vel = 0; // frames per second, after a drag
-  let dragging = false;
-  let autoplay = !reduced;
-  let phase = 0, dir = 1;
-  let idleTimer = 0;
+  let target = 0, pos = 0, vel = 0; // target = where the user wants to be, pos = what is drawn
+  let dragging = false, sm = 1; // sm: how much of the sharp still is mixed in
+  let lastInteract = performance.now();
   const view = { cx: 0.5, cy: 0.5, z: 1 };
-  const par = { x: 0, y: 0, tx: 0, ty: 0 };
-  let dirty = true, busy = false, hold = false;
-  let underData = null;
+  const par = { x: 0, y: 0, tx: 0, ty: 0, lastMove: 0 };
+  let dirty = true, busy = false, hold = false, userActed = false;
   let W = innerWidth, H = innerHeight;
   const tall = () => W / H < 0.9;
+  const PADZ = 0.975;
 
-  function visible() { // visible fraction of the image at zoom 1
+  function visible() {
     const va = W / H, ia = 16 / 9;
     if (tall()) { const sx = mode === 'under' ? 0.5 : 0.76; return { sx, sy: (sx * ia) / va }; }
-    return va >= ia ? { sx: 1, sy: ia / va } : { sx: va / ia, sy: 1 };
+    const f = va >= ia ? { sx: 1, sy: ia / va } : { sx: va / ia, sy: 1 };
+    return { sx: f.sx * PADZ, sy: f.sy * PADZ };
   }
-  function islandX(p) { const i = clamp(Math.round(p), 0, LAST); return TRACK.islandX[i]; }
+  function islandX(p) { const a = Math.floor(clamp(p, 0, LAST)), b = Math.min(LAST, a + 1); return lerp(TRACK.islandX[a], TRACK.islandX[b], clamp(p, 0, LAST) - a); }
   function homeView() {
     if (mode === 'under') return { cx: tall() ? 0.43 : 0.5, cy: tall() ? 0.56 : 0.5, z: 1 };
     return { cx: tall() ? islandX(pos) : 0.5, cy: tall() ? 0.52 : 0.5, z: 1 };
   }
-  let focus = null; // {cx,cy,z} when a panel is open
   function effective() {
     const v = visible();
     const sx = v.sx / view.z, sy = v.sy / view.z;
     let cx = view.cx, cy = view.cy;
-    if (!tall()) { // keep the window inside the image on wide screens
-      cx = sx < 1 ? clamp(cx, sx / 2, 1 - sx / 2) : 0.5;
-      cy = sy < 1 ? clamp(cy, sy / 2, 1 - sy / 2) : 0.5;
-    }
+    if (!tall()) { cx = sx < 1 ? clamp(cx, sx / 2, 1 - sx / 2) : 0.5; cy = sy < 1 ? clamp(cy, sy / 2, 1 - sy / 2) : 0.5; }
     return { cx, cy, sx, sy };
   }
   function toScreen(p, e = effective()) { return [((p[0] - e.cx) / e.sx + 0.5) * W, ((p[1] - e.cy) / e.sy + 0.5) * H]; }
@@ -180,57 +241,49 @@ function boot() {
     'cap-apg': { p: [0.5125, 0.815], hit: [0.5125, 0.665], card: 'p-apg' },
   };
   const OFF = {
-    projects: { d: [-60, -130], m: [-62, -92] },
-    contact: { d: [70, -95], m: [56, -64] },
-    services: { d: [-120, 0], m: [-8, 62] },
-    about: { d: [90, -40], m: [58, 26] },
-    dive: { d: [-10, 80], m: [-36, 62] },
-    'cap-homeschool': { d: [0, 44], m: [0, 40] },
-    'cap-stanza': { d: [0, 44], m: [0, 40] },
-    'cap-apg': { d: [0, 44], m: [0, 40] },
+    projects: { d: [-60, -130], m: [-62, -92] }, contact: { d: [70, -95], m: [56, -64] },
+    services: { d: [-120, 0], m: [-8, 62] }, about: { d: [90, -40], m: [58, 26] }, dive: { d: [-10, 80], m: [-36, 62] },
+    'cap-homeschool': { d: [0, 44], m: [0, 40] }, 'cap-stanza': { d: [0, 44], m: [0, 40] }, 'cap-apg': { d: [0, 44], m: [0, 40] },
   };
-  const BEST_FRAME = { services: 8 };
+  const BEST_FRAME = { services: 16 };
   const spots = {};
   const svg = document.getElementById('leaders'); const NS = 'http://www.w3.org/2000/svg';
   document.querySelectorAll('[data-hotspot]').forEach((el) => {
     const id = el.dataset.hotspot;
     const line = document.createElementNS(NS, 'line'); const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '4');
     svg.append(line, dot);
-    spots[id] = { id, el, line, dot, mode: el.dataset.mode };
+    spots[id] = { id, el, line, dot, mode: el.dataset.mode, vis: true };
     el.addEventListener('click', () => activate(id));
-    el.addEventListener('mouseenter', () => { el.classList.add('is-hot'); pauseAuto(); });
+    el.addEventListener('mouseenter', () => { el.classList.add('is-hot'); touch(); });
     el.addEventListener('mouseleave', () => el.classList.remove('is-hot'));
-    el.addEventListener('focus', pauseAuto);
+    el.addEventListener('focus', touch);
   });
   function spotPos(id, p = pos) {
     if (UNDER_SPOTS[id]) return { p: UNDER_SPOTS[id].p, vis: true };
-    const t = TRACK.hotspots[id]; const a = Math.floor(clamp(p, 0, LAST)), b = Math.min(LAST, a + 1), f = clamp(p, 0, LAST) - a;
-    return { p: [lerp(t.pts[a][0], t.pts[b][0], f), lerp(t.pts[a][1], t.pts[b][1], f)], vis: !!t.vis[Math.round(clamp(p, 0, LAST))] };
+    const t = TRACK.hotspots[id]; const q = clamp(p, 0, LAST); const a = Math.floor(q), b = Math.min(LAST, a + 1), f = q - a;
+    return { p: [lerp(t.pts[a][0], t.pts[b][0], f), lerp(t.pts[a][1], t.pts[b][1], f)], vis: !!t.vis[Math.round(q)] };
   }
   let frameNo = 0;
   function updateLabels() {
     const e = effective(); const small = smallMQ.matches;
-    const pk = (par.x * 0.25 * 0.012) / e.sx * W; // approximate parallax shift for objects in front
+    const pk = (par.x * 0.25 * 0.012) / e.sx * W;
     for (const id in spots) {
       const s = spots[id];
-      if (s.mode !== mode) { s.el.hidden = true; s.line.style.display = s.dot.style.display = 'none'; continue; }
+      if (s.mode !== mode) { s.el.hidden = true; s.hid = undefined; s.line.style.display = s.dot.style.display = 'none'; continue; }
       const sp = spotPos(id);
       let [ax, ay] = toScreen(sp.p, e); ax -= pk;
-      s.el.hidden = false;
-      if (!s.size || frameNo % 90 === 0) s.size = [s.el.offsetWidth, s.el.offsetHeight];
+      if (!s.size || frameNo % 90 === 0) s.size = [s.el.offsetWidth || s.size?.[0] || 80, s.el.offsetHeight || s.size?.[1] || 42];
       const o = OFF[id][small ? 'm' : 'd'];
       let lx = ax + o[0], ly = ay + o[1];
       const mx = s.size[0] / 2 + 10, my = s.size[1] / 2 + 8;
       lx = clamp(lx, mx, W - mx); ly = clamp(ly, my + 70, H - my - 74);
-      s.el.style.transform = `translate(${Math.round(lx - s.size[0] / 2)}px, ${Math.round(ly - s.size[1] / 2)}px)`;
       const off = ax < -20 || ax > W + 20 || ay < -20 || ay > H + 20;
       const hidden = !sp.vis || off;
-      s.el.hidden = hidden;
-      s.line.style.display = s.dot.style.display = hidden ? 'none' : '';
-      if (!hidden) {
-        s.line.setAttribute('x1', ax); s.line.setAttribute('y1', ay); s.line.setAttribute('x2', lx); s.line.setAttribute('y2', ly);
-        s.dot.setAttribute('cx', ax); s.dot.setAttribute('cy', ay);
-      }
+      if (hidden !== s.hid) { s.hid = hidden; s.el.hidden = hidden; s.line.style.display = s.dot.style.display = hidden ? 'none' : ''; }
+      if (hidden) continue;
+      s.el.style.transform = `translate(${Math.round(lx - s.size[0] / 2)}px, ${Math.round(ly - s.size[1] / 2)}px)`;
+      s.line.setAttribute('x1', ax); s.line.setAttribute('y1', ay); s.line.setAttribute('x2', lx); s.line.setAttribute('y2', ly);
+      s.dot.setAttribute('cx', ax); s.dot.setAttribute('cy', ay);
     }
   }
   function hitTest(x, y) {
@@ -246,87 +299,97 @@ function boot() {
     }
     return best;
   }
+  function touch() { lastInteract = performance.now(); }
 
   // ---------- tweens ----------
   const tweens = [];
-  function tween(dur, fn, ez = ease) {
+  function tween(dur, fn, ez = ease, kind = '') {
     return new Promise((res) => {
       if (reduced || dur <= 0) { fn(1); dirty = true; res(); return; }
-      tweens.push({ t0: performance.now(), dur, fn, res, ez });
+      tweens.push({ t0: performance.now(), dur, fn, res, ez, kind });
     });
   }
+  function cancelTweens(kind) { for (let i = tweens.length - 1; i >= 0; i--) if (tweens[i].kind === kind) { tweens[i].res(); tweens.splice(i, 1); } }
   function runTweens(now) {
     for (let i = tweens.length - 1; i >= 0; i--) {
-      const tw = tweens[i]; const k = Math.min(1, (now - tw.t0) / tw.dur);
+      const tw = tweens[i]; if (!tw) continue;
+      const k = Math.min(1, (now - tw.t0) / tw.dur);
       tw.fn(tw.ez(k)); dirty = true;
-      if (k >= 1) { tweens.splice(i, 1); tw.res(); }
+      if (k >= 1) { const j = tweens.indexOf(tw); if (j >= 0) tweens.splice(j, 1); tw.res(); }
     }
   }
   function viewTo(t, dur = 900, ez = ease) {
     const s = { ...view };
-    return tween(dur, (k) => { view.cx = lerp(s.cx, t.cx, k); view.cy = lerp(s.cy, t.cy, k); view.z = lerp(s.z, t.z, k); }, ez);
+    return tween(dur, (k) => { view.cx = lerp(s.cx, t.cx, k); view.cy = lerp(s.cy, t.cy, k); view.z = lerp(s.z, t.z, k); }, ez, 'view');
   }
-  function spinTo(target, dur = 900) {
-    const s = pos; return tween(dur, (k) => { pos = lerp(s, target, k); });
+  async function spinTo(f, dur = 900) {
+    cancelTweens('home'); cancelTweens('teaser');
+    const s = target; const f2 = clamp(f, 0, Math.max(0, loadedMax));
+    await tween(dur, (k) => { target = lerp(s, f2, k); }, ease, 'spin');
+    for (let i = 0; i < 60 && Math.abs(pos - target) > 0.25; i++) await new Promise((r) => setTimeout(r, 16));
   }
   const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
 
-  // ---------- autoplay ----------
-  function pauseAuto() { autoplay = false; clearTimeout(idleTimer); idleTimer = setTimeout(resumeAuto, 6000); }
-  function resumeAuto() {
-    if (hold) return;
-    if (reduced || panelOpen() || busy || mode !== 'island' || dragging) { idleTimer = setTimeout(resumeAuto, 4000); return; }
-    phase = Math.acos(clamp(1 - (2 * pos) / LAST, -1, 1));
-    if (dir < 0) phase = 2 * Math.PI - phase;
-    autoplay = true;
-  }
-
   // ---------- input ----------
   let down = null, lastX = 0, lastT = 0;
-  canvas.addEventListener('pointerdown', (e) => {
+  function startDrag(e, fromLabel) {
     if (busy) return;
-    down = { x: e.clientX, y: e.clientY, t: performance.now() }; lastX = e.clientX; lastT = down.t;
-    dragging = mode === 'island'; vel = 0; pauseAuto();
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', (e) => {
+    down = { x: e.clientX, y: e.clientY, t: performance.now(), fromLabel }; lastX = e.clientX; lastT = down.t;
+    dragging = mode === 'island'; vel = 0; userActed = true; touch();
+    cancelTweens('home'); cancelTweens('teaser');
+    if (!fromLabel) canvas.setPointerCapture(e.pointerId);
+  }
+  canvas.addEventListener('pointerdown', (e) => startDrag(e, false));
+  // a drag may also start on a label; a plain tap on it still opens the section through its own click
+  document.getElementById('labels').addEventListener('pointerdown', (e) => { if (e.target.closest('.hotspot') && e.isPrimary) startDrag(e, true); });
+  function onMove(e) {
+    if (down && down.fromLabel && !down.cap) {
+      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) return;
+      down.cap = true; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} lastX = down.x; lastT = performance.now();
+    }
     if (e.pointerType === 'mouse') {
-      par.tx = (e.clientX / W) * 2 - 1; par.ty = (e.clientY / H) * 2 - 1;
-      if (!down) { const id = hitTest(e.clientX, e.clientY); stage.classList.toggle('hovering', !!id); for (const k in spots) spots[k].el.classList.toggle('is-hot', k === id); }
+      par.tx = (e.clientX / W) * 2 - 1; par.ty = (e.clientY / H) * 2 - 1; par.lastMove = performance.now();
+      if (!down) { const id = hitTest(e.clientX, e.clientY); stage.classList.toggle('hovering', !!id); for (const k in spots) spots[k].el.classList.toggle('is-hot', k === id); if (id) touch(); }
     }
     if (!down || !dragging) return;
     const now = performance.now(); const dx = e.clientX - lastX;
-    const k = (-(LAST) * 1.15) / Math.max(W, 360);
+    const k = (-LAST * 1.15) / Math.max(W, 360);
     let d = dx * k;
-    if (pos < 0 || pos > LAST) d *= 0.35; // rubber band at the ends
-    pos += d;
-    const dt = Math.max(1, now - lastT) / 1000; vel = lerp(vel, d / dt, 0.5);
-    if (Math.abs(d) > 0.001) dir = Math.sign(d);
-    lastX = e.clientX; lastT = now; dirty = true;
-  });
+    const lim = Math.max(0, loadedMax);
+    if ((target <= 0 && d < 0) || (target >= lim && d > 0)) d *= 0.25; // soft ends
+    target = clamp(target + d, -0.6, lim + 0.6);
+    const dt = Math.max(1, now - lastT) / 1000; vel = lerp(vel, d / dt, 0.4);
+    lastX = e.clientX; lastT = now; touch(); dirty = true;
+  }
+  canvas.addEventListener('pointermove', onMove);
+  document.getElementById('labels').addEventListener('pointermove', (e) => { if (down && down.fromLabel && !down.cap) onMove(e); });
   const endDrag = (e) => {
     if (!down) return;
-    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t, fromLabel = down.fromLabel;
     down = null; dragging = false;
-    if (performance.now() - lastT > 80) vel = 0;
+    if (performance.now() - lastT > 90) vel = 0;
+    vel = clamp(vel, -150, 150); touch();
     if (moved < 7 && dt < 600) {
       vel = 0;
+      if (fromLabel) return; // the label's own click opens it
       const id = hitTest(e.clientX, e.clientY);
       if (id) activate(id); else if (panelOpen()) closePanel();
     }
   };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
-  canvas.addEventListener('pointerleave', () => { par.tx = 0; par.ty = 0; stage.classList.remove('hovering'); });
+  document.getElementById('labels').addEventListener('pointerup', endDrag);
+  document.getElementById('labels').addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('pointerleave', () => { stage.classList.remove('hovering'); });
   addEventListener('deviceorientation', (e) => {
     if (e.gamma == null) return;
-    par.tx = clamp(e.gamma / 25, -1, 1); par.ty = clamp((e.beta - 45) / 25, -1, 1);
+    par.tx = clamp(e.gamma / 25, -1, 1); par.ty = clamp((e.beta - 45) / 25, -1, 1); par.lastMove = performance.now();
   });
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closePanel();
     if (mode === 'island' && !panelOpen() && document.activeElement === document.body) {
-      if (e.key === 'ArrowLeft') { pauseAuto(); spinTo(clamp(pos - 8, 0, LAST), 500); }
-      if (e.key === 'ArrowRight') { pauseAuto(); spinTo(clamp(pos + 8, 0, LAST), 500); }
+      if (e.key === 'ArrowLeft') { touch(); spinTo(clamp(target - 12, 0, LAST), 600); }
+      if (e.key === 'ArrowRight') { touch(); spinTo(clamp(target + 12, 0, LAST), 600); }
     }
   });
 
@@ -350,7 +413,7 @@ function boot() {
         card.querySelector('a')?.focus({ preventScroll: true });
       } else document.getElementById('h-' + sec)?.focus({ preventScroll: true });
     }, reduced ? 0 : 420);
-    autoplay = false; clearTimeout(idleTimer);
+    cancelTweens('home'); touch();
     if (history.replaceState) history.replaceState(null, '', '#' + sec);
   }
   function focusView(p) {
@@ -368,23 +431,19 @@ function boot() {
     if (restore && !busy) viewTo(homeView(), 800);
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
-    pauseAuto();
+    touch();
   }
   document.getElementById('panel-close').addEventListener('click', () => closePanel());
 
   async function activate(id) {
     if (busy) return;
     if (id === 'dive') return dive();
-    if (UNDER_SPOTS[id]) {
-      showSection('projects', UNDER_SPOTS[id].card);
-      viewTo(focusView(UNDER_SPOTS[id].hit), 900);
-      return;
-    }
+    if (UNDER_SPOTS[id]) { showSection('projects', UNDER_SPOTS[id].card); viewTo(focusView(UNDER_SPOTS[id].hit), 900); return; }
     if (mode === 'under') { showSection(id); return; }
-    busy = true; autoplay = false; vel = 0; clearTimeout(idleTimer);
+    busy = true; vel = 0; userActed = true; touch();
+    cancelTweens('home'); cancelTweens('teaser');
     if (!spotPos(id).vis) await spinTo(BEST_FRAME[id] ?? 0, 1100);
     showSection(id);
-    // the panel needs a frame to lay out before we read its size
     await new Promise((r) => requestAnimationFrame(r));
     await viewTo(focusView(spotPos(id).p), 1000);
     busy = false;
@@ -400,12 +459,11 @@ function boot() {
   function setMode(m) {
     mode = m;
     body.classList.toggle('under', m === 'under');
-    for (const s of dslots) s.key = null;
     document.querySelector('meta[name="theme-color"]').setAttribute('content', m === 'island' ? '#f3b6a4' : '#0c4e6c');
     dirty = true;
   }
   async function dive() {
-    if (busy) return; busy = true; closePanel(false); autoplay = false; vel = 0; clearTimeout(idleTimer);
+    if (busy) return; busy = true; closePanel(false); vel = 0; touch(); cancelTweens('home'); cancelTweens('teaser');
     body.classList.add('moving');
     const uw = loadUnder();
     const k = spotPos('dive').p;
@@ -433,30 +491,25 @@ function boot() {
     dirty = true; await wait(120);
     wash.classList.remove('on');
     await viewTo(homeView(), 1300);
-    body.classList.remove('moving'); busy = false; pauseAuto();
+    body.classList.remove('moving'); busy = false; touch();
     spots.dive.el.focus({ preventScroll: true });
   }
   document.getElementById('surface-btn').addEventListener('click', surface);
 
-  // ---------- bubbles and particles (2D overlay) ----------
+  // ---------- bubbles (2D overlay) ----------
   const fx = document.getElementById('fx'); const fctx = fx.getContext('2d');
   let bubbles = [];
-  function seedBubbles() {
-    const n = smallMQ.matches ? 26 : 48; bubbles = [];
-    for (let i = 0; i < n; i++) bubbles.push(newBubble(true));
-  }
   function newBubble(anywhere, fast) {
     return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 20, r: 1 + Math.random() * (fast ? 7 : 3.2), v: (fast ? 260 : 18) + Math.random() * (fast ? 260 : 30), w: Math.random() * 6.28, fast, life: fast ? 1.2 + Math.random() * 0.5 : 1 };
   }
-  function burst(down) {
-    if (reduced) return;
-    for (let i = 0; i < 70; i++) { const b = newBubble(false, true); if (!down) b.y = H * (0.6 + Math.random() * 0.5); bubbles.push(b); }
-  }
+  function seedBubbles() { const n = smallMQ.matches ? 26 : 48; bubbles = []; for (let i = 0; i < n; i++) bubbles.push(newBubble(true)); }
+  function burst(down) { if (reduced) return; for (let i = 0; i < 70; i++) { const b = newBubble(false, true); if (!down) b.y = H * (0.6 + Math.random() * 0.5); bubbles.push(b); } }
+  let fxClear = true;
   function drawFx(dt) {
-    fctx.clearRect(0, 0, fx.width, fx.height);
-    if (!bubbles.length) return;
-    const s = fx.width / W;
-    fctx.save(); fctx.scale(s, s);
+    const active = bubbles.some((b) => b.fast) || mode === 'under';
+    if (!active) { if (!fxClear) { fctx.clearRect(0, 0, fx.width, fx.height); fxClear = true; } return; }
+    fxClear = false; fctx.clearRect(0, 0, fx.width, fx.height);
+    const s = fx.width / W; fctx.save(); fctx.scale(s, s);
     for (let i = bubbles.length - 1; i >= 0; i--) {
       const b = bubbles[i];
       if (!reduced) { b.y -= b.v * dt; b.w += dt * 1.6; }
@@ -473,82 +526,149 @@ function boot() {
   }
 
   // ---------- render ----------
-  let lastKey = '';
+  const probe = { rec: [], cost: [], up: [] };
+  const px9 = new Uint8Array(324);
+  const PSAMP = [[0.5, 0.5], [0.2, 0.3], [0.8, 0.3], [0.5, 0.8], [0.1, 0.9], [0.35, 0.65], [0.65, 0.65], [0.5, 0.2]];
+  const px = new Uint8Array(4);
   function render() {
     const e = effective();
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    let mix = 0;
+    const strength = reduced ? 0 : (smallMQ.matches ? 0.008 : 0.012);
+    let stillTexUse, mix = 0, effStill, ta = [0, 0], tb = [0, 0], grid = [1, 1], dTex, sharpF = 0.3, sharpS = 0.12;
     if (mode === 'island') {
-      const [a, b] = nearestLoaded(clamp(pos, 0, LAST));
-      if (!frames[a]) return false;
-      mix = b > a ? clamp((clamp(pos, 0, LAST) - a) / (b - a), 0, 1) : 0;
-      bindPair(slots, 0, 'f' + a, frames[a].img, 'f' + b, frames[b].img);
-      bindPair(dslots, 2, 'd' + a, frames[a].depth, 'd' + b, frames[b].depth);
+      const q = clamp(pos, 0, LAST); const a = Math.floor(q), b = Math.min(LAST, a + 1);
+      effStill = sm * clamp(1 - q / 0.6, 0, 1);
+      if (effStill < 0.999) {
+        if (!(bitmaps[a] || poolHas(a))) return false; // never draw without a decoded frame
+        if (b !== a && !(bitmaps[b] || poolHas(b))) return false;
+        const sa = slotFor(a, b), sb = slotFor(b, a);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sa.t);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, sb.t);
+        mix = b > a ? q - a : 0;
+      } else {
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, blank);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, blank);
+      }
+      stillTexUse = stillTex; dTex = depthTex; grid = [16, 10];
+      ta = [a % 16, Math.floor(a / 16)]; tb = [b % 16, Math.floor(b / 16)];
     } else {
       if (!underData) return false;
-      bindPair(slots, 0, 'u', underData.img, 'u', underData.img);
-      bindPair(dslots, 2, 'ud', underData.depth, 'ud', underData.depth);
+      effStill = 1; stillTexUse = underTex; dTex = underDepthTex; sharpS = 0.1;
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, blank);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, blank);
     }
-    gl.uniform1f(U.uMix, mix);
-    gl.uniform1f(U.uStrength, reduced ? 0 : (smallMQ.matches ? 0.009 : 0.014));
-    gl.uniform1f(U.uFade, tall() ? 0.16 : 0);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, stillTexUse);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, dTex);
+    gl.uniform1f(U.uMix, mix); gl.uniform1f(U.uStillMix, effStill);
+    gl.uniform1f(U.uStrength, strength); gl.uniform1f(U.uFade, tall() ? 0.16 : 0);
+    gl.uniform1f(U.uSharpF, sharpF); gl.uniform1f(U.uSharpS, sharpS);
     gl.uniform2f(U.uC, e.cx, e.cy); gl.uniform2f(U.uS, e.sx, e.sy);
     gl.uniform2f(U.uPar, par.x, par.y * 0.6);
+    gl.uniform2f(U.uGrid, grid[0], grid[1]); gl.uniform2f(U.uTA, ta[0], ta[1]); gl.uniform2f(U.uTB, tb[0], tb[1]);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (PROBE) {
+      let lum = 0, al = 255; const w = canvas.width, h = canvas.height;
+      for (const [x, y] of PSAMP) {
+        gl.readPixels(Math.max(0, ((x * w) | 0) - 4), Math.max(0, ((y * h) | 0) - 4), 9, 9, gl.RGBA, gl.UNSIGNED_BYTE, px9);
+        let sum = 0; for (let k = 0; k < 324; k += 4) { sum += (px9[k] + px9[k + 1] + px9[k + 2]) / 3; al = Math.min(al, px9[k + 3]); }
+        lum += sum / 81;
+      }
+      probe.rec.push({ tg: target, t: performance.now(), lum: lum / PSAMP.length, a: al, pos, sm: effStill });
+    }
     return true;
   }
   function resize() {
     W = innerWidth; H = innerHeight;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     fx.width = Math.round(W * Math.min(devicePixelRatio || 1, 2)); fx.height = Math.round(H * Math.min(devicePixelRatio || 1, 2));
     body.classList.toggle('small-screen', smallMQ.matches);
     body.classList.toggle('tall', tall());
     if (!panelOpen() && !busy) Object.assign(view, homeView());
-    seedBubbles(); dirty = true;
+    seedBubbles();
+    // draw immediately so a cleared canvas is never presented empty
+    if (stillReady) { if (render()) { updateLabels(); dirty = false; } else dirty = true; } else dirty = true;
   }
   addEventListener('resize', resize);
-  reduceMQ.addEventListener?.('change', (e) => { reduced = e.matches; if (reduced) autoplay = false; dirty = true; });
+  reduceMQ.addEventListener?.('change', (e) => { reduced = e.matches; dirty = true; });
 
-  let raf = 0, last = performance.now(), ready = false;
-  const PERIOD = 26; // seconds for a full there-and-back spin
+  // ---------- main loop ----------
+  let raf = 0, last = performance.now(), ready = false, tClock = 0, skip = 0, teased = false;
+  const frameTimes = [];
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000); last = now; frameNo++;
+    if (PROBE) frameTimes.push(now);
+    if (TRACE) trace.push([now, pos, target, dragging ? 1 : 0]);
+    const c0 = PROBE || TRACE ? performance.now() : 0;
+    tClock += dt;
     runTweens(now);
-    if (mode === 'island' && !busy && !dragging) {
-      if (autoplay && !reduced) {
-        phase = (phase + (dt * 2 * Math.PI) / PERIOD) % (2 * Math.PI);
-        dir = phase < Math.PI ? 1 : -1;
-        pos = (LAST * (1 - Math.cos(phase))) / 2; dirty = true;
-      } else if (Math.abs(vel) > 0.05) {
-        pos += vel * dt; vel *= Math.exp(-dt * 3.2); dirty = true;
+    const lim = Math.max(0, loadedMax);
+    if (mode === 'island' && !busy) {
+      // inertia moves the target, the drawn position follows it smoothly
+      if (!dragging && Math.abs(vel) > 0.3) {
+        target += vel * dt; vel *= Math.exp(-dt * 3.4);
+        if (target < 0 || target > lim) { target = clamp(target, 0, lim); vel = 0; }
+        touch();
       }
-      if (pos < 0 || pos > LAST) { const tgt = clamp(pos, 0, LAST); pos = lerp(pos, tgt, Math.min(1, dt * 12)); vel *= 0.5; if (Math.abs(pos - tgt) < 0.01) pos = tgt; dirty = true; }
-      if (tall() && !panelOpen()) { const hx = islandX(pos); if (Math.abs(view.cx - hx) > 0.0005) { view.cx = lerp(view.cx, hx, Math.min(1, dt * 3)); dirty = true; } }
+      if (!dragging && !tweens.length && (target < 0 || target > lim)) target = lerp(target, clamp(target, 0, lim), damp(10, dt));
     }
-    if (mode === 'under' && !reduced && !down && par.tx === 0 && !coarse) {
-      // gentle idle sway underwater
-      par.tx = 0; par.x = lerp(par.x, Math.sin(now / 3200) * 0.5, Math.min(1, dt * 2)); dirty = true;
-    } else {
-      const tx = reduced ? 0 : par.tx, ty = reduced ? 0 : par.ty;
-      if (Math.abs(par.x - tx) > 0.001 || Math.abs(par.y - ty) > 0.001) {
-        par.x = lerp(par.x, tx, Math.min(1, dt * 3)); par.y = lerp(par.y, ty, Math.min(1, dt * 3)); dirty = true;
+    if (mode === 'island') {
+      target = Math.min(target, lim + 0.6);
+      // smooth follow with a speed cap, and never step onto a frame that is not decoded
+      let delta = target - pos;
+      if (Math.abs(delta) > 0.002) {
+        delta *= damp(16, dt);
+        const mx = MAXV * dt; delta = clamp(delta, -mx, mx);
+        let cand = pos + delta, ok = false;
+        for (const f of [1, 0.6, 0.3]) { cand = pos + delta * f; if (showable(clamp(cand, 0, LAST))) { ok = true; break; } }
+        if (ok) { pos = cand; dirty = true; } else holds++;
+      } else if (pos !== target && showable(clamp(target, 0, LAST))) { pos = target; dirty = true; }
+      pos = clamp(pos, 0, LAST);
+      const dirn = vel !== 0 ? Math.sign(vel) : Math.sign(target - pos);
+      manageBitmaps(pos, dirn || 1);
+      // warm the next frames into the texture pool, one per tick
+      const nxt = Math.round(pos) + (dirn || 1);
+      for (const k of [0, 1, 2, 3]) { const i = clamp(nxt + (dirn || 1) * k, 0, LAST); if (bitmaps[i] && !poolHas(i)) { slotFor(i, Math.round(pos)); break; } }
+      // sharp still: only at rest on the home angle
+      const wantStill = !dragging && target < 0.05 && pos < 0.8 && !busyZoomOut();
+      const canLeave = showable(clamp(pos, 0, LAST)) || sm < 1;
+      const want = wantStill ? 1 : (canLeave ? 0 : 1);
+      if (Math.abs(sm - want) > 0.001) { sm = clamp(sm + Math.sign(want - sm) * dt * (want ? 4.5 : 8), 0, 1); dirty = true; }
+      // teaser swing once, then drift home after a pause
+      if (!hold && !reduced && !userActed && !teased && ready && loadedMax >= 40 && !tweens.length && now > 1800) {
+        teased = true;
+        tween(3200, (k) => { target = 16 * Math.sin(Math.PI * k) * (1 - 0.2 * k); }, (k) => k, 'teaser');
+      }
+      if (!hold && !reduced && !dragging && !busy && !panelOpen() && !tweens.length && target > 0.05 && Math.abs(vel) < 0.3 && now - lastInteract > 3500) {
+        const s = target;
+        tween(clamp(500 + s * 22, 900, 2400), (k) => { target = lerp(s, 0, k); }, ease, 'home');
       }
     }
-    if (dirty) {
+    // parallax: follows the pointer, otherwise drifts very slowly
+    let tx = par.tx, ty = par.ty;
+    if (reduced) { tx = 0; ty = 0; }
+    else if (now - par.lastMove > 2500) { tx = Math.sin(tClock * 0.4) * 0.45; ty = Math.cos(tClock * 0.31) * 0.3; }
+    if (Math.abs(par.x - tx) > 0.0005 || Math.abs(par.y - ty) > 0.0005) { par.x = lerp(par.x, tx, damp(3.2, dt)); par.y = lerp(par.y, ty, damp(3.2, dt)); dirty = true; }
+    if (mode === 'island' && tall() && !panelOpen() && !busy) { const hx = islandX(pos); if (Math.abs(view.cx - hx) > 0.0004) { view.cx = lerp(view.cx, hx, damp(4, dt)); dirty = true; } }
+    // when nothing but the slow drift is moving, draw every other tick
+    const restOnly = !dragging && !tweens.length && Math.abs(pos - target) < 0.01 && mode === 'island' && sm >= 0.999;
+    if (restOnly && (skip++ & 1) && !hold) { drawFx(dt); return; }
+    if (dirty && stillReady) {
       if (render()) { updateLabels(); dirty = false; if (!ready) { ready = true; onReady(); } }
     }
     drawFx(dt);
+    if (PROBE) probe.cost.push(performance.now() - c0);
+    if (TRACE) trace[trace.length - 1][4] = performance.now() - c0;
   }
+  const busyZoomOut = () => false;
   function onReady() {
     window.__islandReady = true;
     body.className = 'island' + (smallMQ.matches ? ' small-screen' : '') + (tall() ? ' tall' : '');
-    loadAll();
+    loadPacks().then(() => loadUnder().catch(() => {}));
     const sec = location.hash.slice(1);
     if (['projects', 'services', 'about', 'contact'].includes(sec)) setTimeout(() => activate(sec), 300);
-    if (!reduced) { autoplay = false; idleTimer = setTimeout(resumeAuto, 2500); }
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
@@ -557,12 +677,15 @@ function boot() {
 
   setMode('island');
   resize();
-  loadFrame(0).then(() => { raf = requestAnimationFrame(frame); }).catch((e) => { console.error(e); body.className = 'plain'; });
+  loadStill().then(() => { dirty = true; raf = requestAnimationFrame(frame); }).catch((e) => { console.error(e); body.className = 'plain'; });
   window.__island = {
     activate, dive, surface, closePanel,
-    setPos: (p) => { autoplay = false; clearTimeout(idleTimer); pos = p; dirty = true; },
-    hold: (v = true) => { hold = v; if (v) { autoplay = false; clearTimeout(idleTimer); } },
-    state: () => ({ pos, mode, loaded: loadedCount, wanted: wanted.length, view: { ...view } }),
+    setPos: (p) => { hold = true; cancelTweens('home'); cancelTweens('teaser'); target = p; touch(); },
+    hold: (v = true) => { hold = v; if (v) { cancelTweens('home'); cancelTweens('teaser'); } },
+    state: () => ({ pos, target, mode, loaded: loadedMax + 1, wanted: N, packs: packsDone, packsTotal: SET.packs.length, sm, uploads, holds, bitmaps: bitmaps.filter(Boolean).length, view: { ...view }, canvas: [canvas.width, canvas.height] }),
     spotScreen: (id) => toScreen(spotPos(id).p),
+    trace: () => trace,
+    probe: () => ({ rec: probe.rec, frames: frameTimes, cost: probe.cost, up: probe.up }),
+    probeReset: () => { probe.rec.length = 0; probe.cost.length = 0; probe.up.length = 0; frameTimes.length = 0; uploads = 0; holds = 0; },
   };
 }

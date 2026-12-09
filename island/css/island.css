@@ -91,7 +91,7 @@ body.moving .labels, body.moving .leaders { opacity: 0; transition: opacity 0.2s
 .leaders .dim { opacity: 0.35; }
 .labels { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
 .hotspot {
-  position: absolute; left: 0; top: 0; pointer-events: auto;
+  position: absolute; left: 0; top: 0; pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none;
   font: 500 17px/1 var(--sans); color: var(--ink);
   background: rgba(255, 250, 244, 0.94);
   border: 1px solid rgba(42, 34, 53, 0.1); border-radius: 999px;
