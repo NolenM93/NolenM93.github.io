@@ -648,7 +648,8 @@ function boot() {
   for (const id in hotspots) {
     const h = hotspots[id]; if (!h.el) continue;
     h.el.addEventListener('click', () => activate(id));
-    h.el.addEventListener('mouseenter', () => setHover(id));
+    h.el.addEventListener('mouseenter', () => { setHover(id); controls.autoRotate = false; scheduleAuto(); });
+    h.el.addEventListener('focus', () => { controls.autoRotate = false; scheduleAuto(); });
     h.el.addEventListener('mouseleave', () => setHover(null));
   }
 
