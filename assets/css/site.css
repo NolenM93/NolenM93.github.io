@@ -207,6 +207,33 @@ a:hover {
   }
 }
 
+.island-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.32rem 0.78rem;
+  font-size: 0.78rem !important;
+  font-weight: 650 !important;
+  white-space: nowrap;
+}
+
+.island-link svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.island-link:hover,
+.island-link:focus-visible {
+  border-color: var(--accent);
+}
+
+.island-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .menu-btn {
   display: none;
   background: transparent;
@@ -1073,6 +1100,8 @@ section[id],
     align-self: flex-start;
   }
 
+
+
   .about-grid,
   .grid,
   .feature-grid,
@@ -1327,5 +1356,21 @@ section[id],
 
   #work .work-grid .card-media {
     aspect-ratio: 16 / 7;
+  }
+}
+
+
+/* Header "3D island view" pill only where the nav has room (wide screens) and inside the mobile menu */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .nav-links .island-link {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-links .island-link {
+    margin: 0.6rem 0 0.15rem;
+    align-self: flex-start;
+    padding: 0.5rem 0.9rem;
   }
 }
