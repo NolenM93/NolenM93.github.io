@@ -356,7 +356,7 @@ function boot() {
     dockEnd.copy(dock.localToWorld(new THREE.Vector3(4.9, 0.6, -0.82)));
 
     // kayak
-    kayak.position.copy(dock.localToWorld(new THREE.Vector3(3.6, -0.55, 1.45))); kayak.rotation.y = dock.rotation.y + 0.08; kayak.scale.setScalar(0.8);
+    kayak.position.copy(dock.localToWorld(new THREE.Vector3(3.6, -0.55, 1.45))); kayak.rotation.y = dock.rotation.y + 0.08; kayak.scale.setScalar(0.8); kayak.position.y = WATER_Y + 0.05;
     scene.add(kayak);
     mesh(new THREE.SphereGeometry(1, 24, 12), smooth('#d95a40', { roughness: 0.45 }), kayak, 0, 0, 0, { s: [1.7, 0.26, 0.4] });
     mesh(new THREE.SphereGeometry(1, 16, 8), smooth('#4a2c26'), kayak, 0.1, 0.13, 0, { s: [0.5, 0.12, 0.22], cast: false });
@@ -400,7 +400,7 @@ function boot() {
     contact: { group: mailbox, anchor: mailbox.localToWorld(new THREE.Vector3(0, 1.65, 0)), off: [60, -80], offS: [55, -75], mode: 'island' },
     services: { group: toolbox, anchor: toolbox.localToWorld(new THREE.Vector3(0, 0.6, 0)), off: [-120, 10], offS: [-30, 80], mode: 'island' },
     about: { group: dock, anchor: dockEnd.clone(), off: [40, -80], offS: [75, 10], mode: 'island' },
-    dive: { group: kayak, anchor: new THREE.Vector3(), off: [70, 40], offS: [-50, 70], mode: 'island', dynamic: () => kayak.localToWorld(new THREE.Vector3(0.6, 0.15, 0)) },
+    dive: { group: kayak, anchor: kayak.localToWorld(new THREE.Vector3(0.6, 0.15, 0)), off: [70, 40], offS: [-50, 70], mode: 'island' },
   };
   for (const id in hotspots) prepHotspot(id, hotspots[id]);
 
@@ -589,7 +589,7 @@ function boot() {
       let lx = ax + o[0], ly = ay + o[1];
       const mx = h.size[0] / 2 + 10, my = h.size[1] / 2 + 10;
       lx = Math.min(w - mx, Math.max(mx, lx)); ly = Math.min(hgt - my - 70, Math.max(my + 70, ly));
-      h.el.style.transform = `translate(${(lx - h.size[0] / 2).toFixed(1)}px, ${(ly - h.size[1] / 2).toFixed(1)}px)`;
+      h.el.style.transform = `translate(${Math.round(lx - h.size[0] / 2)}px, ${Math.round(ly - h.size[1] / 2)}px)`;
       h.line.setAttribute('x1', ax); h.line.setAttribute('y1', ay); h.line.setAttribute('x2', lx); h.line.setAttribute('y2', ly);
       h.dot.setAttribute('cx', ax); h.dot.setAttribute('cy', ay);
       if (mode === 'island' && frameNo % 10 === 0) {
