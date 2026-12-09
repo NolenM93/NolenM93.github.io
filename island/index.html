@@ -12,14 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/island.css" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
+  <link rel="preload" as="image" href="media/frames/d/000.webp" media="(min-width: 761px)" />
+  <link rel="preload" as="image" href="media/frames/m/000.webp" media="(max-width: 760px)" />
 </head>
 <body class="plain">
   <script>
@@ -43,13 +37,16 @@
     </a>
     <nav class="top-nav" aria-label="Main">
       <a href="#projects" data-open="projects">Work</a>
+      <a href="#services" data-open="services">Services</a>
       <a href="#about" data-open="about">About</a>
       <a href="#contact" data-open="contact">Contact</a>
     </nav>
   </header>
 
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
   <div id="stage" class="stage" aria-hidden="true"></div>
-  <div class="tiltshift" aria-hidden="true"></div>
+  <div class="shimmer" aria-hidden="true"></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
   <svg class="leaders" id="leaders" aria-hidden="true"></svg>
   <div class="labels" id="labels" aria-label="Island hotspots">
     <button type="button" class="hotspot" data-hotspot="projects" data-mode="island">Projects</button>
@@ -86,9 +83,10 @@
 
   <div class="loader" id="loader" role="status" aria-live="polite">
     <div class="loader-ring" aria-hidden="true"></div>
-    <p>Building the island...</p>
+    <p>Loading the island...</p>
   </div>
-  <div class="fade" id="fade" aria-hidden="true"></div>
+  <div class="wash" id="wash" aria-hidden="true"></div>
+  <p class="progress" id="progress" aria-hidden="true"><span></span></p>
 
   <aside class="panel" id="panel" aria-labelledby="panel-title">
     <div class="panel-head">
