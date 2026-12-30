@@ -41,8 +41,12 @@
         more: "/projects/#more",
         contact: "/contact/"
       };
-      var id = (location.hash || "").replace(/^#/, "");
-      if (map[id]) location.replace(map[id]);
+      function forward() {
+        var id = (location.hash || "").replace(/^#/, "");
+        if (map[id]) location.replace(map[id]);
+      }
+      forward();
+      window.addEventListener("hashchange", forward);
     })();
   </script>
   <script type="application/ld+json">
