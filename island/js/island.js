@@ -647,7 +647,7 @@ function boot() {
     body.className = 'island' + (smallMQ.matches ? ' small-screen' : '') + (tall() ? ' tall' : '');
     loadPacks().then(() => loadUnder().catch(() => {}));
     const sec = location.hash.slice(1);
-    if (['projects', 'services', 'about', 'contact'].includes(sec)) setTimeout(() => activate(sec), 300);
+    if (['projects', 'about', 'contact'].includes(sec)) setTimeout(() => activate(sec), 300);
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
