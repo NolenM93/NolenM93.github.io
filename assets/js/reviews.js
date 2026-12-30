@@ -1,5 +1,4 @@
 (function () {
-  var FEATURED_ID = "featured-annie";
   var LIMITS = {
     name: { min: 2, max: 80 },
     business: { min: 2, max: 120 },
@@ -108,23 +107,25 @@
     );
   }
 
-  function featuredCard() {
+  function emptyState() {
     return (
-      '<article class="review-card review-card-featured" id="' + FEATURED_ID + '">' +
-        '<p class="review-kicker">Featured client</p>' +
-        '<blockquote><p>"I cannot thank you enough Nolen and honestly, there is a sense of peace that has been brought upon me! Not worrying!"</p></blockquote>' +
-        '<p class="review-by"><strong>Annie</strong><span>Owner, <a href="https://annies-list.com" target="_blank" rel="noreferrer">Annie\'s List Florida Keys</a></span></p>' +
-        '<p class="review-more"><a href="case-studies/annies-list-florida-keys/">Read the case study</a></p>' +
-      "</article>"
+      '<div class="review-empty" id="reviews-empty">' +
+        "<h3>Be the first to leave a review</h3>" +
+        "<p>No client reviews are published yet. If we worked together, send a note with the form. It will appear here after I approve it.</p>" +
+      "</div>"
     );
   }
 
   function renderReviews(rows) {
-    var extra = (rows || []).filter(function (row) {
+    var approved = (rows || []).filter(function (row) {
       return row && row.review_text && row.name;
     });
-    var html = featuredCard();
-    extra.forEach(function (row) {
+    if (!approved.length) {
+      listEl.innerHTML = emptyState();
+      return;
+    }
+    var html = "";
+    approved.forEach(function (row) {
       html += reviewCard(row);
     });
     listEl.innerHTML = html;
@@ -135,7 +136,7 @@
     if (!isConfigured()) {
       if (noticeEl) {
         noticeEl.hidden = false;
-        noticeEl.textContent = "Approved client reviews will appear here once the reviews connection is configured. Annie's featured note is already shown.";
+        noticeEl.textContent = "Approved client reviews will appear here once the reviews connection is configured. You can still send a review with the form.";
       }
       return;
     }
@@ -156,7 +157,7 @@
         renderReviews([]);
         if (noticeEl) {
           noticeEl.hidden = false;
-          noticeEl.textContent = "Approved reviews could not be loaded right now. Annie's featured note is still shown below.";
+          noticeEl.textContent = "Approved reviews could not be loaded right now. You can still send a review with the form.";
         }
       });
   }
@@ -241,7 +242,7 @@
     }
 
     if (!isConfigured()) {
-      setStatus("Review submissions are not connected yet. Annie's featured note above is already approved. If you worked with me and want to leave a review, email nolenmillington9@gmail.com.", "is-ok");
+      setStatus("Review submissions are not connected yet. If you worked with me and want to leave a review, email nolenmillington9@gmail.com.", "is-ok");
       return;
     }
 

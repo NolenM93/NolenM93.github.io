@@ -29,7 +29,7 @@ The homepage Reviews section shows approved client notes and a Leave a review fo
 1. Create a free Supabase project.
 2. In the SQL editor, run [`supabase/reviews.sql`](supabase/reviews.sql). That creates the `reviews` table with `approved` defaulting to `false`, plus row level security: anonymous visitors may insert a pending review and may read only rows where `approved = true`.
 3. In [`assets/js/reviews-config.js`](assets/js/reviews-config.js), set the project URL and the public publishable key. Never put the service role key in this repository or on the website.
-4. If those values are missing, the page still shows Annie's featured testimonial, and the form explains that submissions are not connected yet.
+4. If those values are missing, the Reviews section shows an empty state and the form explains that submissions are not connected yet. The public list only shows approved rows from Supabase.
 
 ### How reviews get approved
 

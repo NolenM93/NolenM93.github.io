@@ -1518,10 +1518,6 @@ section[id],
   color: var(--muted);
 }
 
-.story-quote {
-  margin-top: 1.1rem;
-}
-
 .reviews-intro {
   max-width: 42rem;
 }
@@ -1546,17 +1542,20 @@ section[id],
   background: var(--bg-2);
 }
 
-.review-card-featured {
+.review-empty {
+  padding: 1.2rem 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background: var(--surface);
 }
 
-.review-kicker {
-  margin: 0 0 0.55rem;
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.review-empty h3 {
+  margin-bottom: 0.4rem;
+}
+
+.review-empty p {
+  margin: 0;
+  color: var(--muted);
 }
 
 .review-card blockquote {
@@ -1579,15 +1578,6 @@ section[id],
 
 .review-by strong {
   color: var(--text);
-}
-
-.review-more {
-  margin: 0.7rem 0 0;
-}
-
-.review-more a {
-  font-weight: 650;
-  text-decoration: none;
 }
 
 .review-stars {
