@@ -56,6 +56,7 @@ create policy "anon_insert_pending_reviews"
 create or replace function public.force_review_pending()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   new.approved := false;

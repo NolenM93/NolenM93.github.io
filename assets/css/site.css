@@ -1016,6 +1016,10 @@ section[id],
   margin: 0 0 1.2rem;
 }
 
+.notice[hidden] {
+  display: none;
+}
+
 .prose {
   max-width: 44rem;
 }
