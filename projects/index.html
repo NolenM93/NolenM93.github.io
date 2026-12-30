@@ -9,25 +9,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Nolen Millington</title>
-  <meta name="description" content="Selected work and public repositories by Nolen Millington, including websites, apps, demos, and portfolio projects." />
-  <meta name="theme-color" content="#0b1016" />
+  <meta name="description" content="Production web apps, client work, and public repositories by Nolen Millington, a software developer who ships with AI-assisted development pipelines." />
+  <meta name="theme-color" content="#09090b" />
   <link rel="icon" href="/assets/favicons/nm.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://nolen-millington-portfolio.vercel.app/projects/" />
   <meta property="og:title" content="Projects | Nolen Millington" />
-  <meta property="og:description" content="Selected work and public repositories by Nolen Millington, including websites, apps, demos, and portfolio projects." />
+  <meta property="og:description" content="Production web apps, client work, and public repositories by Nolen Millington." />
   <meta property="og:url" content="https://nolen-millington-portfolio.vercel.app/projects/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Nolen Millington, freelance full-stack web developer" />
+  <meta property="og:image:alt" content="Nolen Millington, software developer" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Projects | Nolen Millington" />
-  <meta name="twitter:description" content="Selected work and public repositories by Nolen Millington, including websites, apps, demos, and portfolio projects." />
+  <meta name="twitter:description" content="Production web apps, client work, and public repositories by Nolen Millington." />
   <meta name="twitter:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/site.css" />
 </head>
 <body>
@@ -41,18 +41,11 @@
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav class="nav-links" id="nav-links">
         <a href="/about/">About</a>
+        <a href="/process/">Process</a>
         <a href="/client-stories/">Stories</a>
         <a href="/projects/" aria-current="page">Projects</a>
         <a href="/reviews/">Reviews</a>
         <a href="/contact/">Contact</a>
-        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
-          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
-          Caterpillar mode
-        </button>
-        <a class="island-link" href="/island/">
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
-          3D island view
-        </a>
       </nav>
     </div>
   </header>
@@ -61,7 +54,8 @@
     <section id="work">
       <div class="wrap">
         <p class="kicker">Selected work</p>
-        <h2>Examples of my work</h2>
+        <h1>Projects</h1>
+        <p class="lede">Each card covers what the project does, the stack, my role, and where to open it.</p>
         <div class="grid work-grid">
 
           <article class="card">
@@ -69,9 +63,9 @@
               <img src="/assets/images/projects/homeschool-ai-scheduler-preview.png" alt="Homeschool AI Scheduler landing page with a sample week-by-week plan" />
             </a>
             <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Live app</span></div>
+              <div class="skills"><span class="tag tag-live">Live app</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Vercel</span></div>
               <h3>Homeschool AI Scheduler</h3>
-              <p class="meta">TypeScript · Next.js · React</p>
+              <p class="role">Role: personal project. I designed and built the planner and shipped the live app.</p>
               <p>A week-by-week homeschool planner. Enter grades and the books you already use, then get a plan with page numbers and lesson topics you can check off as you go.</p>
               <div class="card-links">
                 <a href="https://week-by-week-schedule.vercel.app/" target="_blank" rel="noreferrer">Live app</a>
@@ -86,9 +80,9 @@
               <img src="/assets/images/projects/stanza-preview.jpg" alt="Stanza room planner with a 3D living room view" />
             </a>
             <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Live demo</span></div>
+              <div class="skills"><span class="tag tag-live">Live demo</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">three.js</span><span class="tag">Playwright</span></div>
               <h3>Stanza</h3>
-              <p class="meta">TypeScript · Next.js · React · three.js</p>
+              <p class="role">Role: personal project. I built the photo calibration, 3D planner, and constraint checks.</p>
               <p>Turns a room photo into a measured 3D model, checks furniture layouts against door swings and walkways, and logs every arrangement with a move plan.</p>
               <div class="card-links">
                 <a href="https://nolenm93.github.io/Physical-Environment-Decision-Log/" target="_blank" rel="noreferrer">Live demo</a>
@@ -103,9 +97,9 @@
               <img src="/assets/images/projects/adirondack-property-group-preview.jpg" alt="Adirondack Property Group website hero with lodge stays in the mountains" />
             </a>
             <div class="card-body">
-              <div class="skills"><span class="tag">In progress</span></div>
+              <div class="skills"><span class="tag">In progress</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Tailwind CSS</span></div>
               <h3>Adirondack Property Group</h3>
-              <p class="meta">TypeScript · Next.js · React</p>
+              <p class="role">Role: client project, in progress. I am building the booking website.</p>
               <p>A booking website for a local rental company: availability, reservations, and a flow customers can actually use.</p>
               <div class="card-links">
                 <a href="https://adirondack-property-group.vercel.app" target="_blank" rel="noreferrer">Preview</a>
@@ -120,10 +114,10 @@
               <img src="/assets/images/projects/netsuite-order-to-cash-preview.png" alt="Order-to-Cash Toolkit, a NetSuite portfolio demo for a fictional wholesale distributor" />
             </a>
             <div class="card-body">
-              <div class="skills"><span class="tag tag-note">Portfolio demo</span></div>
+              <div class="skills"><span class="tag tag-note">Portfolio demo</span><span class="tag">SuiteScript 2.1</span><span class="tag">SDF</span><span class="tag">Jest</span></div>
               <h3>NetSuite Order-to-Cash Toolkit</h3>
-              <p class="meta">SuiteScript 2.1 · SDF · Jest</p>
-              <p>A NetSuite demo for a fictional wholesale distributor, with tests against mocks. It is a portfolio piece and is not deployed to a live NetSuite account.</p>
+              <p class="role">Role: portfolio demo. I built and unit-tested the scripts against mocks. It is not a live NetSuite deployment.</p>
+              <p>A NetSuite demo for a fictional wholesale distributor, with tests against mocks.</p>
               <div class="card-links">
                 <a href="/projects/netsuite-order-to-cash.html">Write-up</a>
                 <a href="https://github.com/NolenM93/netsuite-order-to-cash" target="_blank" rel="noreferrer">Repo</a>
@@ -136,9 +130,9 @@
               <img src="/assets/images/projects/wandercub-preview.png" alt="WanderCub, a mobile app with short outdoor adventures for families on vacation" />
             </a>
             <div class="card-body">
-              <div class="skills"><span class="tag">Mobile</span></div>
+              <div class="skills"><span class="tag">Mobile</span><span class="tag">Dart</span><span class="tag">Flutter</span></div>
               <h3>WanderCub</h3>
-              <p class="meta">Dart · Flutter</p>
+              <p class="role">Role: personal project. I am building the Flutter app. There is no public app-store listing yet.</p>
               <p>A mobile app for families on vacation, with short outdoor adventures for kids: nature spotting, scavenger hunts, and observation challenges.</p>
               <div class="card-links">
                 <a href="/projects/wandercub.html">Write-up</a>
@@ -151,10 +145,10 @@
               <img src="/assets/images/projects/summit-roofing-preview.png" alt="Summit Roofing sample contractor website" />
             </a>
             <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Sample site</span></div>
+              <div class="skills"><span class="tag tag-live">Sample site</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
               <h3>Summit Roofing Co.</h3>
-              <p class="meta">HTML · CSS · JavaScript</p>
-              <p>A sample contractor website with an instant estimate calculator and quote request flow. Fictional business. Sample copy only.</p>
+              <p class="role">Role: sample site. I built the demo. The business is fictional.</p>
+              <p>A sample contractor website with an instant estimate calculator and quote request flow. Sample copy only.</p>
               <div class="card-links">
                 <a href="/demos/summit-roofing/">Open demo</a>
               </div>
@@ -166,9 +160,9 @@
               <img src="/assets/images/projects/the-parlor-preview.png" alt="The Parlor sample barbershop booking site" />
             </a>
             <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Sample site</span></div>
+              <div class="skills"><span class="tag tag-live">Sample site</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
               <h3>The Parlor Barbershop</h3>
-              <p class="meta">HTML · CSS · JavaScript</p>
+              <p class="role">Role: sample site. I built the booking demo. The business is fictional.</p>
               <p>Sample online booking for a fictional barbershop: pick a service, barber, date, and time, then confirm.</p>
               <div class="card-links">
                 <a href="/demos/the-parlor/">Open demo</a>
@@ -181,10 +175,10 @@
               <img src="/assets/images/projects/business-dashboard-preview.png" alt="Sample business dashboard with invoices and a revenue chart" />
             </a>
             <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Sample site</span></div>
+              <div class="skills"><span class="tag tag-live">Sample site</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
               <h3>Business Dashboard</h3>
-              <p class="meta">HTML · CSS · JavaScript</p>
-              <p>A sample back-office dashboard: customers, invoices, a revenue chart, and overdue alerts. All data is fictional and resets on refresh.</p>
+              <p class="role">Role: sample site. I built the dashboard demo. All data is fictional.</p>
+              <p>A sample back-office dashboard: customers, invoices, a revenue chart, and overdue alerts. Data resets on refresh.</p>
               <div class="card-links">
                 <a href="/demos/business-dashboard/">Open demo</a>
               </div>
@@ -200,11 +194,10 @@
         <p class="kicker">More repositories</p>
         <h2>Other public work on GitHub</h2>
         <div class="repo-list" style="margin-top:1.4rem">
-
-          
           <article class="repo">
             <div>
               <h3>Budget Calendar</h3>
+              <p class="role">Role: personal project.</p>
               <p>A personal budget calendar with daily balances, bills, recurring items, and a mobile spending entry flow. Vanilla JS on Vercel.</p>
             </div>
             <div class="card-links">
@@ -213,10 +206,10 @@
               <a href="https://github.com/NolenM93/budget-calender" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>Floor Plan Manager</h3>
+              <p class="role">Role: personal project.</p>
               <p>A real-time banquet floor plan tool. Captains manage tables and teams in the browser; a TV view updates over Supabase Realtime.</p>
             </div>
             <div class="card-links">
@@ -224,10 +217,10 @@
               <a href="https://github.com/NolenM93/Floor-Plan-Manager" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>BEO Manager</h3>
+              <p class="role">Role: personal project.</p>
               <p>A banquet event order system with role-based access, search, attachments, and print-friendly BEOs. Next.js, TypeScript, Prisma, and SQLite.</p>
             </div>
             <div class="card-links">
@@ -236,10 +229,10 @@
               <a href="https://github.com/NolenM93/Banquet_EO" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>Tapt</h3>
+              <p class="role">Role: personal project.</p>
               <p>A bartender social app built with Next.js, React, TypeScript, and Supabase.</p>
             </div>
             <div class="card-links">
@@ -247,10 +240,10 @@
               <a href="https://github.com/NolenM93/Tapt" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>Code Blooded</h3>
+              <p class="role">Role: personal project.</p>
               <p>A C++ / wxWidgets desktop game. Write a tiny bot script, then watch two robots fight in an arena. Logic is unit-tested without the UI.</p>
             </div>
             <div class="card-links">
@@ -258,10 +251,10 @@
               <a href="https://github.com/NolenM93/wxWidgets_Game" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>RAG System with Re-Ranking</h3>
+              <p class="role">Role: personal project.</p>
               <p>A local Python RAG pipeline: document extraction, Sentence Transformers embeddings, FAISS retrieval, cross-encoder re-ranking, and ChatGPT answers.</p>
             </div>
             <div class="card-links">
@@ -269,10 +262,10 @@
               <a href="https://github.com/NolenM93/rag-system" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>FDA Recall Risk Monitor</h3>
+              <p class="role">Role: personal project.</p>
               <p>A Python / Streamlit app over the openFDA food enforcement API: search, filters, risk scoring, charts, and a US choropleth of recall volume.</p>
             </div>
             <div class="card-links">
@@ -280,47 +273,46 @@
               <a href="https://github.com/NolenM93/FDA-Recall-Risk" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>QuestBoard</h3>
-              <p>A Flutter app that turns team tasks into quests, achievements, and mascot companions. In development.</p>
+              <p class="role">Role: personal project, in development.</p>
+              <p>A Flutter app that turns team tasks into quests, achievements, and mascot companions.</p>
             </div>
             <div class="card-links">
               <a href="https://github.com/NolenM93/QuestBoard" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>Client portal</h3>
+              <p class="role">Role: personal project.</p>
               <p>A private invited-client portal. Vite and React on Cloudflare Pages, with Supabase for auth, Postgres, and private file storage.</p>
             </div>
             <div class="card-links">
               <a href="https://github.com/NolenM93/nm-ds-client-portal" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>AI Image Generator</h3>
+              <p class="role">Role: personal project.</p>
               <p>A Flutter app that generates images from text prompts using OpenAI DALL-E.</p>
             </div>
             <div class="card-links">
               <a href="https://github.com/NolenM93/AI_Image_Generator" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
           <article class="repo">
             <div>
               <h3>PHP resume site</h3>
+              <p class="role">Role: personal project.</p>
               <p>A responsive resume website in PHP, HTML, CSS, and JavaScript, with a dark mode toggle and print styles.</p>
             </div>
             <div class="card-links">
               <a href="https://github.com/NolenM93/resume" target="_blank" rel="noreferrer">Repo</a>
             </div>
           </article>
-
         </div>
       </div>
     </section>
@@ -329,7 +321,15 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>Nolen Millington</span>
-      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="/island/">3D island view</a></p>
+      <div class="footer-extras">
+        <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a>
+        <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a>
+        <a class="footer-island" href="/island/">Island view</a>
+        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
+          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
+          Caterpillar
+        </button>
+      </div>
     </div>
   </footer>
   <canvas class="caterpillar-layer" id="caterpillar-canvas" hidden aria-hidden="true"></canvas>
