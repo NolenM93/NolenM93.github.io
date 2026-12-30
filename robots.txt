@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nolenm93.github.io/sitemap.xml
+Sitemap: https://nolen-millington-portfolio.vercel.app/sitemap.xml

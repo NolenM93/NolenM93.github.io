@@ -1,8 +1,10 @@
 # Nolen Millington
 
-Personal developer portfolio for GitHub Pages.
+Personal developer portfolio.
 
-Live URL after Pages is serving `main` from the repository root: [https://nolenm93.github.io](https://nolenm93.github.io)
+Live URL: [https://nolen-millington-portfolio.vercel.app](https://nolen-millington-portfolio.vercel.app)
+
+The old GitHub Pages address, [https://nolenm93.github.io](https://nolenm93.github.io), forwards visitors to the same path on the Vercel site.
 
 This is a **user site** (`NolenM93.github.io`). Files in the root of `main` are the site. There is no `/docs` folder and no Jekyll build (see `.nojekyll`).
 
@@ -20,7 +22,7 @@ Project write-ups and sample sites live in this repository (`projects/`, `demos/
 
 Freelance work is shown on this site. The contact email is nolenmillington9@gmail.com.
 
-The Annie's List Florida Keys client story lives at [`/case-studies/annies-list-florida-keys/`](https://nolenm93.github.io/case-studies/annies-list-florida-keys/). Do not merge or publish that page until Annie has approved the case study copy.
+The Annie's List Florida Keys client story lives at [`/case-studies/annies-list-florida-keys/`](https://nolen-millington-portfolio.vercel.app/case-studies/annies-list-florida-keys/). Do not merge or publish that page until Annie has approved the case study copy.
 
 ## Client reviews
 
