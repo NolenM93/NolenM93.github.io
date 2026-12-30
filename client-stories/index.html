@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (location.hostname === "nolenm93.github.io") {
+      location.replace("https://nolen-millington-portfolio.vercel.app" + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Stories | Nolen Millington</title>
+  <meta name="description" content="Client work by Nolen Millington, including Google Ads, SEO, Google Business Profile, analytics, and site QA for Annie's List Florida Keys." />
+  <meta name="theme-color" content="#0b1016" />
+  <link rel="icon" href="/assets/favicons/nm.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://nolen-millington-portfolio.vercel.app/client-stories/" />
+  <meta property="og:title" content="Client Stories | Nolen Millington" />
+  <meta property="og:description" content="Client work by Nolen Millington, including Google Ads, SEO, Google Business Profile, analytics, and site QA for Annie's List Florida Keys." />
+  <meta property="og:url" content="https://nolen-millington-portfolio.vercel.app/client-stories/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nolen Millington, freelance full-stack web developer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Client Stories | Nolen Millington" />
+  <meta name="twitter:description" content="Client work by Nolen Millington, including Google Ads, SEO, Google Business Profile, analytics, and site QA for Annie's List Florida Keys." />
+  <meta name="twitter:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <span class="mark">NM</span>
+        Nolen Millington
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="/about/">About</a>
+        <a href="/client-stories/" aria-current="page">Stories</a>
+        <a href="/projects/">Projects</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/contact/">Contact</a>
+        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
+          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
+          Caterpillar mode
+        </button>
+        <a class="island-link" href="/island/">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
+          3D island view
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="subpage">
+    <section id="stories">
+      <div class="wrap">
+        <p class="kicker">Client stories</p>
+        <h2>Featured work with a real client</h2>
+        <p class="muted reviews-intro">When someone asks what it is like to work with me, I show a real engagement.</p>
+        <article class="story-feature">
+          <a class="story-feature-media" href="/case-studies/annies-list-florida-keys/">
+            <img src="/assets/images/case-studies/annies-list-florida-keys-preview.jpg" alt="Clear turquoise water and a rocky shoreline in the Florida Keys" width="1280" height="720" />
+          </a>
+          <div class="story-feature-body">
+            <div class="skills"><span class="tag tag-live">Client case study</span></div>
+            <h3>Annie's List Florida Keys</h3>
+            <p class="meta">Florida Keys boat rental and concierge · November 9 to December 27, 2026</p>
+            <p>Google Ads, SEO, Google Business Profile, analytics, and site QA for Annie, owner of a 15-year Florida Keys business with a 4.9-star Google rating and more than 200 reviews.</p>
+            <div class="card-links">
+              <a href="/case-studies/annies-list-florida-keys/">Read the case study</a>
+              <a href="https://annies-list.com" target="_blank" rel="noreferrer">Visit annies-list.com</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Nolen Millington</span>
+      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="/island/">3D island view</a></p>
+    </div>
+  </footer>
+  <canvas class="caterpillar-layer" id="caterpillar-canvas" hidden aria-hidden="true"></canvas>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/caterpillar.js"></script>
+</body>
+</html>

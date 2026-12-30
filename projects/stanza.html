@@ -22,17 +22,26 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="../index.html">
+      <a class="brand" href="/">
         <span class="mark">NM</span>
         Nolen Millington
       </a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav class="nav-links" id="nav-links">
-      <a href="../index.html#about">About</a>
-        <a href="../index.html#work">Work</a>
-        <a href="../index.html#skills">Skills</a>
-        <a href="../index.html#more">Repos</a>
-        <a href="../index.html#contact">Contact</a>
+        <a href="/about/">About</a>
+        <a href="/client-stories/">Stories</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/contact/">Contact</a>
+        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
+          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
+          Caterpillar mode
+        </button>
+        <a class="island-link" href="/island/">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
+          3D island view
+        </a>
       </nav>
     </div>
   </header>
@@ -44,7 +53,7 @@
         <h1>Stanza</h1>
         <p class="lede">A spatial decision log for the furniture you already own. Stanza turns an ordinary room photograph into a measured 3D model, lets you rearrange furniture, and keeps a record of every arrangement you tried and why you rejected it.</p>
         <div class="skills" style="margin-bottom:1.2rem"><span class="skill">Live demo</span><span class="skill">TypeScript</span><span class="skill">Next.js</span><span class="skill">three.js</span><span class="skill">Playwright</span></div>
-        <div class="actions"><a class="btn btn-primary" href="https://nolenm93.github.io/Physical-Environment-Decision-Log/" target="_blank" rel="noreferrer">Open live demo</a><a class="btn btn-ghost" href="https://github.com/NolenM93/Physical-Environment-Decision-Log" target="_blank" rel="noreferrer">GitHub repo</a><a class="btn btn-ghost" href="../index.html#work">Back to work</a></div>
+        <div class="actions"><a class="btn btn-primary" href="https://nolenm93.github.io/Physical-Environment-Decision-Log/" target="_blank" rel="noreferrer">Open live demo</a><a class="btn btn-ghost" href="https://github.com/NolenM93/Physical-Environment-Decision-Log" target="_blank" rel="noreferrer">GitHub repo</a><a class="btn btn-ghost" href="/projects/">Back to work</a></div>
         
         <p class="notice">The Stanza demo is designed for desktop computers and laptops. It may not work well on phones.</p>
         <div class="card" style="margin:1.6rem 0">
@@ -67,9 +76,11 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>Nolen Millington</span>
-      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a></p>
+      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="/island/">3D island view</a></p>
     </div>
   </footer>
-  <script src="../assets/js/site.js"></script>
+  <canvas class="caterpillar-layer" id="caterpillar-canvas" hidden aria-hidden="true"></canvas>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/caterpillar.js"></script>
 </body>
 </html>

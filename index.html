@@ -11,7 +11,7 @@
   <title>Nolen Millington | Freelance Full-Stack Web Developer</title>
   <meta name="description" content="Nolen Millington is an independent freelance full-stack web developer. See client stories, selected work, reviews, and monthly plans for custom websites, booking tools, and mobile apps." />
   <meta name="theme-color" content="#0b1016" />
-  <link rel="icon" href="assets/favicons/nm.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicons/nm.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://nolen-millington-portfolio.vercel.app/" />
   <meta property="og:title" content="Nolen Millington | Freelance Full-Stack Web Developer" />
   <meta property="og:description" content="Nolen Millington is an independent freelance full-stack web developer. Custom websites, booking tools, and mobile apps, plus monthly plans to build, host, and care for them." />
@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Nolen Millington, freelance full-stack web developer, nolenm93.github.io" />
+  <meta property="og:image:alt" content="Nolen Millington, freelance full-stack web developer" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Nolen Millington | Freelance Full-Stack Web Developer" />
   <meta name="twitter:description" content="Nolen Millington is an independent freelance full-stack web developer. Custom websites, booking tools, and mobile apps, plus monthly plans to build, host, and care for them." />
@@ -28,7 +28,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <script>
+    (function () {
+      var map = {
+        about: "/about/",
+        stories: "/client-stories/",
+        work: "/projects/",
+        reviews: "/reviews/",
+        pricing: "/pricing/",
+        skills: "/about/#skills",
+        more: "/projects/#more",
+        contact: "/contact/"
+      };
+      var id = (location.hash || "").replace(/^#/, "");
+      if (map[id]) location.replace(map[id]);
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,25 +67,23 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#top">
+      <a class="brand" href="/">
         <span class="mark">NM</span>
         Nolen Millington
       </a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav class="nav-links" id="nav-links">
-        <a href="#about">About</a>
-        <a href="#stories">Stories</a>
-        <a href="#work">Work</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#skills">Skills</a>
-        <a href="#more">Repos</a>
-        <a href="#contact">Contact</a>
+        <a href="/about/">About</a>
+        <a href="/client-stories/">Stories</a>
+        <a href="/projects/">Projects</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/contact/">Contact</a>
         <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
           <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
           Caterpillar mode
         </button>
-        <a class="island-link" href="island/">
+        <a class="island-link" href="/island/">
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
           3D island view
         </a>
@@ -85,8 +99,8 @@
           <h1>Software you can open and use.</h1>
           <p class="lede">I'm Nolen Millington, an independent freelance full-stack web developer. I build custom websites, booking tools, and mobile apps. On this site you'll find examples of that work, plus the monthly plans I offer to build, host, and care for a site or app.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#work">See the work</a>
-            <a class="btn btn-ghost" href="#pricing">See plans</a>
+            <a class="btn btn-primary" href="/projects/">See the work</a>
+            <a class="btn btn-ghost" href="/pricing/">See plans</a>
             <a class="btn btn-ghost" href="https://github.com/NolenM93" target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </div>
@@ -151,7 +165,7 @@
             <p class="node-card-kicker" id="node-card-kicker"></p>
             <p class="node-card-copy" id="node-card-copy"></p>
             <div class="node-card-row">
-              <a class="node-card-link" id="node-card-link" href="#work">See the work</a>
+              <a class="node-card-link" id="node-card-link" href="/projects/">See the work</a>
               <button type="button" class="node-card-close" id="node-card-close">Close</button>
             </div>
           </div>
@@ -216,530 +230,42 @@
       </div>
     </section>
 
-    <section id="about">
-      <div class="wrap about-grid">
-        <img class="portrait" src="assets/images/nolen.png" alt="Portrait of Nolen Millington" width="180" height="180" />
-        <div>
-          <p class="kicker">About</p>
-          <h2>Nolen Millington</h2>
-          <p class="muted">I'm an independent freelance full-stack web developer. I build websites, booking tools, and mobile apps that people can actually use, then host them and keep them running.</p>
-          <p class="muted">Client work includes a booking website for Adirondack Property Group, and Google Ads, SEO, Google Business Profile, analytics, and site QA for <a href="case-studies/annies-list-florida-keys/">Annie's List Florida Keys</a>.</p>
-          <p class="muted">If you need a site or an app for your business, the plans on this page are how I take that work on.</p>
-          <p class="muted">Outside of work: fishing, hiking, family, and making things with other people.</p>
-          <div class="links-row">
-            <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a>
-            <a href="https://github.com/NolenM93" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/nolen-millington" target="_blank" rel="noreferrer">LinkedIn</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="stories">
+    <section class="home-intro" id="intro">
       <div class="wrap">
-        <p class="kicker">Client stories</p>
-        <h2>Featured work with a real client</h2>
-        <p class="muted reviews-intro">When someone asks what it is like to work with me, I show a real engagement.</p>
-        <article class="story-feature">
-          <a class="story-feature-media" href="case-studies/annies-list-florida-keys/">
-            <img src="assets/images/case-studies/annies-list-florida-keys-preview.jpg" alt="Clear turquoise water and a rocky shoreline in the Florida Keys" width="1280" height="720" />
+        <p class="kicker">About</p>
+        <h2>Nolen Millington</h2>
+        <p class="lede">I'm an independent freelance full-stack web developer. I build websites, booking tools, and mobile apps that people can actually use, then host them and keep them running.</p>
+        <div class="teaser-grid">
+          <a class="teaser-card" href="/client-stories/">
+            <p class="kicker">Stories</p>
+            <h3>Featured work with a real client</h3>
+            <p>Client stories from real engagements.</p>
           </a>
-          <div class="story-feature-body">
-            <div class="skills"><span class="tag tag-live">Client case study</span></div>
-            <h3>Annie's List Florida Keys</h3>
-            <p class="meta">Florida Keys boat rental and concierge · November 9 to December 27, 2026</p>
-            <p>Google Ads, SEO, Google Business Profile, analytics, and site QA for Annie, owner of a 15-year Florida Keys business with a 4.9-star Google rating and more than 200 reviews.</p>
-            <div class="card-links">
-              <a href="case-studies/annies-list-florida-keys/">Read the case study</a>
-              <a href="https://annies-list.com" target="_blank" rel="noreferrer">Visit annies-list.com</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="wrap">
-        <p class="kicker">Skills</p>
-        <h2>Tools from the public repos</h2>
-        <p class="muted">These are skills visible in projects on GitHub, not a claim about production NetSuite work. The SuiteScript project is a portfolio demo.</p>
-        <div class="skills" style="margin-top:1.1rem">
-          <span class="skill">NetSuite SuiteScript / SDF (demo only)</span>
-          <span class="skill">Flutter / Dart</span>
-          <span class="skill">Python RAG and data analysis</span>
-          <span class="skill">C++ / wxWidgets</span>
-          <span class="skill">Godot</span>
-          <span class="skill">PHP</span>
-          <span class="skill">React / Next.js / TypeScript</span>
-          <span class="skill">Prisma / PostgreSQL</span>
-          <span class="skill">Supabase</span>
-          <span class="skill">Jest / Vitest / Playwright</span>
-          <span class="skill">HTML / CSS / JavaScript</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="work">
-      <div class="wrap">
-        <p class="kicker">Selected work</p>
-        <h2>Examples of my work</h2>
-        <div class="grid work-grid">
-
-          <article class="card">
-            <a class="card-media" href="https://week-by-week-schedule.vercel.app/" target="_blank" rel="noreferrer">
-              <img src="assets/images/projects/homeschool-ai-scheduler-preview.png" alt="Homeschool AI Scheduler landing page with a sample week-by-week plan" />
-            </a>
-            <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Live app</span></div>
-              <h3>Homeschool AI Scheduler</h3>
-              <p class="meta">TypeScript · Next.js · React</p>
-              <p>A week-by-week homeschool planner. Enter grades and the books you already use, then get a plan with page numbers and lesson topics you can check off as you go.</p>
-              <div class="card-links">
-                <a href="https://week-by-week-schedule.vercel.app/" target="_blank" rel="noreferrer">Live app</a>
-                <a href="projects/homeschool-ai-scheduler.html">Write-up</a>
-                <a href="https://github.com/NolenM93/week-by-week-schedule" target="_blank" rel="noreferrer">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="https://nolenm93.github.io/Physical-Environment-Decision-Log/" target="_blank" rel="noreferrer">
-              <img src="assets/images/projects/stanza-preview.jpg" alt="Stanza room planner with a 3D living room view" />
-            </a>
-            <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Live demo</span></div>
-              <h3>Stanza</h3>
-              <p class="meta">TypeScript · Next.js · React · three.js</p>
-              <p>Turns a room photo into a measured 3D model, checks furniture layouts against door swings and walkways, and logs every arrangement with a move plan.</p>
-              <div class="card-links">
-                <a href="https://nolenm93.github.io/Physical-Environment-Decision-Log/" target="_blank" rel="noreferrer">Live demo</a>
-                <a href="projects/stanza.html">Write-up</a>
-                <a href="https://github.com/NolenM93/Physical-Environment-Decision-Log" target="_blank" rel="noreferrer">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="https://adirondack-property-group.vercel.app" target="_blank" rel="noreferrer">
-              <img src="assets/images/projects/adirondack-property-group-preview.jpg" alt="Adirondack Property Group website hero with lodge stays in the mountains" />
-            </a>
-            <div class="card-body">
-              <div class="skills"><span class="tag">In progress</span></div>
-              <h3>Adirondack Property Group</h3>
-              <p class="meta">TypeScript · Next.js · React</p>
-              <p>A booking website for a local rental company: availability, reservations, and a flow customers can actually use.</p>
-              <div class="card-links">
-                <a href="https://adirondack-property-group.vercel.app" target="_blank" rel="noreferrer">Preview</a>
-                <a href="projects/adirondack-property-group.html">Write-up</a>
-                <a href="https://github.com/NolenM93/Adirondack-Property-Group" target="_blank" rel="noreferrer">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="projects/netsuite-order-to-cash.html">
-              <img src="assets/images/projects/netsuite-order-to-cash-preview.png" alt="Order-to-Cash Toolkit, a NetSuite portfolio demo for a fictional wholesale distributor" />
-            </a>
-            <div class="card-body">
-              <div class="skills"><span class="tag tag-note">Portfolio demo</span></div>
-              <h3>NetSuite Order-to-Cash Toolkit</h3>
-              <p class="meta">SuiteScript 2.1 · SDF · Jest</p>
-              <p>A NetSuite demo for a fictional wholesale distributor, with tests against mocks. It is a portfolio piece and is not deployed to a live NetSuite account.</p>
-              <div class="card-links">
-                <a href="projects/netsuite-order-to-cash.html">Write-up</a>
-                <a href="https://github.com/NolenM93/netsuite-order-to-cash" target="_blank" rel="noreferrer">Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="projects/wandercub.html">
-              <img src="assets/images/projects/wandercub-preview.png" alt="WanderCub, a mobile app with short outdoor adventures for families on vacation" />
-            </a>
-            <div class="card-body">
-              <div class="skills"><span class="tag">Mobile</span></div>
-              <h3>WanderCub</h3>
-              <p class="meta">Dart · Flutter</p>
-              <p>A mobile app for families on vacation, with short outdoor adventures for kids: nature spotting, scavenger hunts, and observation challenges.</p>
-              <div class="card-links">
-                <a href="projects/wandercub.html">Write-up</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="demos/summit-roofing/">
-              <img src="assets/images/projects/summit-roofing-preview.png" alt="Summit Roofing sample contractor website" />
-            </a>
-            <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Sample site</span></div>
-              <h3>Summit Roofing Co.</h3>
-              <p class="meta">HTML · CSS · JavaScript</p>
-              <p>A sample contractor website with an instant estimate calculator and quote request flow. Fictional business. Sample copy only.</p>
-              <div class="card-links">
-                <a href="demos/summit-roofing/">Open demo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="demos/the-parlor/">
-              <img src="assets/images/projects/the-parlor-preview.png" alt="The Parlor sample barbershop booking site" />
-            </a>
-            <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Sample site</span></div>
-              <h3>The Parlor Barbershop</h3>
-              <p class="meta">HTML · CSS · JavaScript</p>
-              <p>Sample online booking for a fictional barbershop: pick a service, barber, date, and time, then confirm.</p>
-              <div class="card-links">
-                <a href="demos/the-parlor/">Open demo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <a class="card-media" href="demos/business-dashboard/">
-              <img src="assets/images/projects/business-dashboard-preview.png" alt="Sample business dashboard with invoices and a revenue chart" />
-            </a>
-            <div class="card-body">
-              <div class="skills"><span class="tag tag-live">Sample site</span></div>
-              <h3>Business Dashboard</h3>
-              <p class="meta">HTML · CSS · JavaScript</p>
-              <p>A sample back-office dashboard: customers, invoices, a revenue chart, and overdue alerts. All data is fictional and resets on refresh.</p>
-              <div class="card-links">
-                <a href="demos/business-dashboard/">Open demo</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="more">
-      <div class="wrap">
-        <p class="kicker">More repositories</p>
-        <h2>Other public work on GitHub</h2>
-        <div class="repo-list" style="margin-top:1.4rem">
-
-          
-          <article class="repo">
-            <div>
-              <h3>Budget Calendar</h3>
-              <p>A personal budget calendar with daily balances, bills, recurring items, and a mobile spending entry flow. Vanilla JS on Vercel.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://budget-calendar-teal.vercel.app" target="_blank" rel="noreferrer">Live</a>
-              <a href="projects/budget-calendar.html">Write-up</a>
-              <a href="https://github.com/NolenM93/budget-calender" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>Floor Plan Manager</h3>
-              <p>A real-time banquet floor plan tool. Captains manage tables and teams in the browser; a TV view updates over Supabase Realtime.</p>
-            </div>
-            <div class="card-links">
-              <a href="projects/floor-plan-manager.html">Write-up</a>
-              <a href="https://github.com/NolenM93/Floor-Plan-Manager" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>BEO Manager</h3>
-              <p>A banquet event order system with role-based access, search, attachments, and print-friendly BEOs. Next.js, TypeScript, Prisma, and SQLite.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://banquet-eo-wnfe.vercel.app" target="_blank" rel="noreferrer">Live</a>
-              <a href="projects/banquet-eo.html">Write-up</a>
-              <a href="https://github.com/NolenM93/Banquet_EO" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>Tapt</h3>
-              <p>A bartender social app built with Next.js, React, TypeScript, and Supabase.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://tapt-tau.vercel.app" target="_blank" rel="noreferrer">Live</a>
-              <a href="https://github.com/NolenM93/Tapt" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>Code Blooded</h3>
-              <p>A C++ / wxWidgets desktop game. Write a tiny bot script, then watch two robots fight in an arena. Logic is unit-tested without the UI.</p>
-            </div>
-            <div class="card-links">
-              <a href="projects/code-blooded.html">Write-up</a>
-              <a href="https://github.com/NolenM93/wxWidgets_Game" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>RAG System with Re-Ranking</h3>
-              <p>A local Python RAG pipeline: document extraction, Sentence Transformers embeddings, FAISS retrieval, cross-encoder re-ranking, and ChatGPT answers.</p>
-            </div>
-            <div class="card-links">
-              <a href="projects/rag-system.html">Write-up</a>
-              <a href="https://github.com/NolenM93/rag-system" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>FDA Recall Risk Monitor</h3>
-              <p>A Python / Streamlit app over the openFDA food enforcement API: search, filters, risk scoring, charts, and a US choropleth of recall volume.</p>
-            </div>
-            <div class="card-links">
-              <a href="projects/fda-recall-risk.html">Write-up</a>
-              <a href="https://github.com/NolenM93/FDA-Recall-Risk" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>QuestBoard</h3>
-              <p>A Flutter app that turns team tasks into quests, achievements, and mascot companions. In development.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/NolenM93/QuestBoard" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>Client portal</h3>
-              <p>A private invited-client portal. Vite and React on Cloudflare Pages, with Supabase for auth, Postgres, and private file storage.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/NolenM93/nm-ds-client-portal" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>AI Image Generator</h3>
-              <p>A Flutter app that generates images from text prompts using OpenAI DALL-E.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/NolenM93/AI_Image_Generator" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-          <article class="repo">
-            <div>
-              <h3>PHP resume site</h3>
-              <p>A responsive resume website in PHP, HTML, CSS, and JavaScript, with a dark mode toggle and print styles.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/NolenM93/resume" target="_blank" rel="noreferrer">Repo</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <section id="pricing">
-      <div class="wrap">
-        <p class="kicker">Plans</p>
-        <h2>One monthly rate. I build it, I host it, I keep it running.</h2>
-        <p class="lede">There is no upfront fee. One monthly price covers the build, hosting, maintenance, and ongoing support. I use AI agents to speed up and secure the development process. I start with a short conversation, we pick a plan that fits the work, and I stay on after launch. Plans start with a 12-month term. You own your domain, your content, and your business accounts from day one.</p>
-        <p class="pricing-highlight">Unlimited edits for the first 30 days after launch, on every plan. After that, each plan includes a set number of edit hours each month.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:nolenmillington9@gmail.com">Email me</a>
-          <a class="btn btn-ghost" href="#work">See the work</a>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="card pricing-card">
-            <div class="card-body">
-              <div class="skills"><span class="tag">Small site</span></div>
-              <h3>Tier 1</h3>
-              <p class="price">$149 <span>/ month, $0 down</span></p>
-              <p>A small custom website or a simple web app, plus hosting and maintenance, for a local business that needs a clear place to land.</p>
-              <ul>
-                <li>A small site, for example Home, About, Services, and Contact</li>
-                <li>Mobile-friendly layout and a contact form</li>
-                <li>Hosting, updates, backups, and uptime monitoring</li>
-                <li>Unlimited edits for the first 30 days after launch, then 3 hours of small edits each month</li>
-                <li>Email support</li>
-              </ul>
-              <p class="pricing-note">Booking, larger web apps, and mobile apps sit in Tier 2 or Tier 3.</p>
-            </div>
-          </article>
-
-          <article class="card pricing-card">
-            <div class="card-body">
-              <div class="skills"><span class="tag">Web app features</span></div>
-              <h3>Tier 2</h3>
-              <p class="price">$399 <span>/ month, $0 down</span></p>
-              <p>A larger site, plus scoped web app features such as booking or payments.</p>
-              <ul>
-                <li>Everything in Tier 1</li>
-                <li>A larger custom site, with added pages as we scope them together</li>
-                <li>A scoped booking flow, payments, or simple dashboard, with accounts in your name</li>
-                <li>Unlimited edits for the first 30 days after launch, then 6 hours of edits each month</li>
-                <li>Email support</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card pricing-card">
-            <div class="card-body">
-              <div class="skills"><span class="tag">Growth marketing</span></div>
-              <h3>Tier 2 Plus</h3>
-              <p class="price">$899 <span>/ month, $0 down</span></p>
-              <p>Everything in Tier 2, plus growth marketing.</p>
-              <ul>
-                <li>Everything in Tier 2</li>
-                <li>Local SEO for the site</li>
-                <li>Google Business Profile setup and ongoing management</li>
-                <li>Google Ads management</li>
-                <li>GEO, meaning visibility in AI search tools like ChatGPT and Google AI Overviews</li>
-                <li>Unlimited edits for the first 30 days after launch, then 6 hours of edits each month</li>
-                <li>Email support</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card pricing-card">
-            <div class="card-body">
-              <div class="skills"><span class="tag">iOS and Android</span></div>
-              <h3>Tier 3</h3>
-              <p class="price">$1,199 <span>/ month, $0 down</span> <span class="price-or">or a separate quote</span></p>
-              <p>A scoped mobile app for iOS, Android, or both. I help you publish it under your own Apple and Google accounts.</p>
-              <ul>
-                <li>Design, build, and testing of a scoped mobile app</li>
-                <li>Help submitting the app on the App Store and Google Play in your name</li>
-                <li>Hosting for any required backend, plus updates while the plan is active</li>
-                <li>Unlimited edits for the first 30 days after launch, then 8 hours of edits and support each month</li>
-                <li>Priority email support</li>
-              </ul>
-              <p class="pricing-note">You pay Apple's $99 yearly developer fee and Google Play's $25 one-time registration fee directly to Apple and Google.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="pricing-after">
-          <h2>What happens after launch</h2>
-          <p class="muted">A cheap one-time site often leaves you with a template you cannot edit, a domain that is not in your name, and no one to call when something breaks. That is the part I want to be clear about up front.</p>
-          <p class="muted">With this plan, I am still here after the site or app goes live. Hosting, updates, and backups are part of the monthly rate. You get unlimited edits for the first 30 days after launch (changes to what I already built, not new features or extra pages beyond the plan). After that, a set number of edit hours are included each month. Your domain, your content, and your payment, Google, Apple, or Play accounts stay in your name. If you want to leave after the term, you keep a copy.</p>
-          <div class="feature-grid">
-            <div class="feature">
-              <h3>A one-time template shop</h3>
-              <ul>
-                <li>You pay once, then support often ends</li>
-                <li>It may be unclear who owns the domain and the accounts</li>
-                <li>Edits after the first month can turn into new invoices</li>
-              </ul>
-            </div>
-            <div class="feature">
-              <h3>This plan</h3>
-              <ul>
-                <li>$0 down, one monthly rate that includes the build and the care afterward</li>
-                <li>You own the domain, the content, and the business accounts from day one</li>
-                <li>Unlimited edits for the first 30 days after launch, then included edit hours each month, and you can actually reach me</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="prose pricing-faq">
-          <p class="kicker">FAQ</p>
-          <h2>Common questions</h2>
-          <h3>How does the free consultation work?</h3>
-          <p>Send a note about your business and what you need. I will reply to set up a short call. We will talk through your goals. I will recommend a plan or a custom quote, and there is no charge for that conversation. If it is not a fit, I will say so.</p>
-          <h3>How long does a build take?</h3>
-          <p>It depends on the plan and on how quickly content, photos, and feedback come back. I will give you a timeline before work starts.</p>
-          <h3>How do you use AI?</h3>
-          <p>I design, review, and own the code. AI agents help with faster builds, automated testing, and security checks.</p>
-          <h3>How do I get started?</h3>
-          <p>Email me. I set up the consult, we pick a plan, and I send a short agreement and the monthly payment details. After those are in place, the build starts. You will have a clear point of contact from that first email through launch and the months after.</p>
-          <h3>What edits are included?</h3>
-          <p>Every plan includes unlimited edits for the first 30 days after launch. That covers changes to the site or app I already agreed to build, such as copy, photos, hours, and layout tweaks. It does not include new features or new pages beyond your plan. Those are quoted first. After day 30, Tier 1 includes 3 hours of edits each month, Tier 2 and Tier 2 Plus include 6 hours, and Tier 3 includes 8 hours. Unused hours do not roll over.</p>
-          <h3>What if I cancel?</h3>
-          <p>Plans have a 12-month minimum term. After that, you can cancel with 30 days' written notice. If you leave during the first year, you pay the remaining months of that term, and then you get a copy of the site or app. After 12 paid months, that copy transfers at no extra buyout fee. Your content and your domain stay yours either way. The exact terms are in the service agreement.</p>
-          <h3>What do I pay Apple or Google for a mobile app?</h3>
-          <p>You pay Apple and Google directly: $99 per year for the Apple Developer Program, and a one-time $25 fee for a Google Play developer account. Those accounts stay in your name. Any store commissions on paid apps or in-app purchases are yours too. They are not part of the monthly plan.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="reviews">
-      <div class="wrap">
-        <p class="kicker">Reviews</p>
-        <h2>What clients say</h2>
-        <p class="muted reviews-intro">Approved client reviews appear here. New submissions stay private until I review them.</p>
-        <p class="notice reviews-config-notice" id="reviews-config-notice" hidden></p>
-        <div class="reviews-layout">
-          <div class="reviews-list" id="reviews-list">
-            <div class="review-empty" id="reviews-empty">
-              <h3>Be the first to leave a review</h3>
-              <p>No client reviews are published yet. If we worked together, send a note with the form. It will appear here after I approve it.</p>
-            </div>
-          </div>
-          <div class="review-form-card">
-            <h3>Leave a review</h3>
-            <p class="muted">If we worked together, you can send a review here. It will not appear on this site until I approve it.</p>
-            <form class="review-form" id="review-form" novalidate>
-              <div class="hp-field" aria-hidden="true">
-                <label for="review-company-url">Leave this field empty</label>
-                <input type="text" id="review-company-url" name="company_url" tabindex="-1" autocomplete="off" />
-              </div>
-              <div>
-                <label for="review-name">Name</label>
-                <input type="text" id="review-name" name="name" maxlength="80" minlength="2" autocomplete="name" required />
-              </div>
-              <div>
-                <label for="review-business">Business</label>
-                <input type="text" id="review-business" name="business" maxlength="120" minlength="2" autocomplete="organization" required />
-              </div>
-              <div>
-                <label for="review-website">Website <span class="faint">(optional)</span></label>
-                <input type="url" id="review-website" name="website" maxlength="200" inputmode="url" placeholder="https://" />
-              </div>
-              <fieldset class="rating-fieldset">
-                <legend>Star rating</legend>
-                <div class="rating-options">
-                  <label><input type="radio" name="rating" value="1" required /> 1</label>
-                  <label><input type="radio" name="rating" value="2" /> 2</label>
-                  <label><input type="radio" name="rating" value="3" /> 3</label>
-                  <label><input type="radio" name="rating" value="4" /> 4</label>
-                  <label><input type="radio" name="rating" value="5" /> 5</label>
-                </div>
-              </fieldset>
-              <div>
-                <label for="review-text">Review</label>
-                <textarea id="review-text" name="review_text" maxlength="1200" minlength="20" required></textarea>
-              </div>
-              <div class="consent-row">
-                <input type="checkbox" id="review-consent" name="consent_public" required />
-                <label for="review-consent">I agree that this review may be shown publicly on this website after it is approved.</label>
-              </div>
-              <p class="review-form-status" id="review-form-status" hidden role="status" aria-live="polite"></p>
-              <button class="btn btn-primary" type="submit">Send review</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap prose">
-        <p class="kicker">Contact</p>
-        <h2>Say hello</h2>
-        <p>For web and app work, email is the best place to start. You can also look through the projects above and tell me what is closest to what you need.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:nolenmillington9@gmail.com">Email</a>
-          <a class="btn btn-ghost" href="https://github.com/NolenM93" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="teaser-card" href="/projects/">
+            <p class="kicker">Projects</p>
+            <h3>Examples of my work</h3>
+            <p>Selected work and other public repositories.</p>
+          </a>
+          <a class="teaser-card" href="/pricing/">
+            <p class="kicker">Plans</p>
+            <h3>One monthly rate. I build it, I host it, I keep it running.</h3>
+            <p>Plans to build, host, and care for a site or app.</p>
+          </a>
+          <a class="teaser-card" href="/reviews/">
+            <p class="kicker">Reviews</p>
+            <h3>What clients say</h3>
+            <p>Approved client reviews, plus a form to leave a review.</p>
+          </a>
+          <a class="teaser-card" href="/about/">
+            <p class="kicker">About</p>
+            <h3>About and skills</h3>
+            <p>Background, client work, and tools from the public repos.</p>
+          </a>
+          <a class="teaser-card" href="/contact/">
+            <p class="kicker">Contact</p>
+            <h3>Say hello</h3>
+            <p>Email is the best place to start.</p>
+          </a>
         </div>
       </div>
     </section>
@@ -748,16 +274,14 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>Nolen Millington</span>
-      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="island/">3D island view</a></p>
+      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="/island/">3D island view</a></p>
     </div>
   </footer>
   <canvas class="caterpillar-layer" id="caterpillar-canvas" hidden aria-hidden="true"></canvas>
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/reviews-config.js"></script>
-  <script src="assets/js/reviews.js"></script>
-  <script src="assets/js/pixel-ships.js"></script>
-  <script src="assets/js/hero-scene.js"></script>
-  <script src="assets/js/space-game.js"></script>
-  <script src="assets/js/caterpillar.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/pixel-ships.js"></script>
+  <script src="/assets/js/hero-scene.js"></script>
+  <script src="/assets/js/space-game.js"></script>
+  <script src="/assets/js/caterpillar.js"></script>
 </body>
 </html>

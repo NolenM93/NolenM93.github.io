@@ -22,17 +22,26 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="../index.html">
+      <a class="brand" href="/">
         <span class="mark">NM</span>
         Nolen Millington
       </a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav class="nav-links" id="nav-links">
-      <a href="../index.html#about">About</a>
-        <a href="../index.html#work">Work</a>
-        <a href="../index.html#skills">Skills</a>
-        <a href="../index.html#more">Repos</a>
-        <a href="../index.html#contact">Contact</a>
+        <a href="/about/">About</a>
+        <a href="/client-stories/">Stories</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/contact/">Contact</a>
+        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
+          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
+          Caterpillar mode
+        </button>
+        <a class="island-link" href="/island/">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
+          3D island view
+        </a>
       </nav>
     </div>
   </header>
@@ -44,7 +53,7 @@
         <h1>NetSuite Order-to-Cash Toolkit</h1>
         <p class="lede">A NetSuite SuiteScript 2.1 and SDF project that implements common order-to-cash customizations for a fictional small wholesale distributor, Acme Wholesale Distributors.</p>
         <div class="skills" style="margin-bottom:1.2rem"><span class="skill">SuiteScript 2.1</span><span class="skill">SDF</span><span class="skill">Jest</span><span class="skill">Not a live deployment</span></div>
-        <div class="actions"><a class="btn btn-primary" href="https://github.com/NolenM93/netsuite-order-to-cash" target="_blank" rel="noreferrer">GitHub repo</a><a class="btn btn-ghost" href="../index.html#work">Back to work</a></div>
+        <div class="actions"><a class="btn btn-primary" href="https://github.com/NolenM93/netsuite-order-to-cash" target="_blank" rel="noreferrer">GitHub repo</a><a class="btn btn-ghost" href="/projects/">Back to work</a></div>
         
         <p class="notice">Built and unit-tested against SuiteCloud mocks. Not deployed to a live NetSuite account. Acme Wholesale Distributors is a fictional business used for the scenario.</p>
         <h2>What it covers</h2>
@@ -57,9 +66,11 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>Nolen Millington</span>
-      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a></p>
+      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="/island/">3D island view</a></p>
     </div>
   </footer>
-  <script src="../assets/js/site.js"></script>
+  <canvas class="caterpillar-layer" id="caterpillar-canvas" hidden aria-hidden="true"></canvas>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/caterpillar.js"></script>
 </body>
 </html>
