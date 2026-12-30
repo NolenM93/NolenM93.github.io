@@ -1379,6 +1379,62 @@ section[id],
   }
 }
 
+/* Homepage teasers and subpage chrome */
+.home-intro .lede {
+  max-width: 46rem;
+}
+
+.teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.teaser-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.2rem 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+}
+
+.teaser-card:hover,
+.teaser-card:focus-visible {
+  border-color: var(--accent);
+  color: inherit;
+}
+
+.teaser-card h3 {
+  margin: 0.15rem 0 0.45rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.teaser-card p:last-child {
+  margin: 0;
+  color: var(--muted);
+}
+
+.subpage > section:first-child {
+  border-top: none;
+}
+
+@media (max-width: 900px) {
+  .teaser-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .teaser-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Client stories, case study, and reviews */
 .case-study h1 {
   max-width: 18ch;

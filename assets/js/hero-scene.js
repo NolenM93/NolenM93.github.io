@@ -19,14 +19,14 @@
       id: "sites",
       label: "Sites",
       copy: "Sample contractor and shop sites you can open in the browser.",
-      href: "#work",
+      href: "/projects/",
       linkLabel: "See the work"
     },
     {
       id: "apps",
       label: "Apps",
       copy: "Live apps such as the homeschool planner and the Stanza room tool.",
-      href: "#work",
+      href: "/projects/",
       linkLabel: "See the work"
     },
     {
@@ -40,7 +40,7 @@
       id: "code",
       label: "Code",
       copy: "Public repos for web apps, Flutter, Python, and C++.",
-      href: "#more",
+      href: "/projects/#more",
       linkLabel: "See repos"
     }
   ];

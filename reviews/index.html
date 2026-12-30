@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (location.hostname === "nolenm93.github.io") {
+      location.replace("https://nolen-millington-portfolio.vercel.app" + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews | Nolen Millington</title>
+  <meta name="description" content="Approved client reviews for Nolen Millington. New submissions stay private until they are reviewed." />
+  <meta name="theme-color" content="#0b1016" />
+  <link rel="icon" href="/assets/favicons/nm.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://nolen-millington-portfolio.vercel.app/reviews/" />
+  <meta property="og:title" content="Reviews | Nolen Millington" />
+  <meta property="og:description" content="Approved client reviews for Nolen Millington. New submissions stay private until they are reviewed." />
+  <meta property="og:url" content="https://nolen-millington-portfolio.vercel.app/reviews/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nolen Millington, freelance full-stack web developer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reviews | Nolen Millington" />
+  <meta name="twitter:description" content="Approved client reviews for Nolen Millington. New submissions stay private until they are reviewed." />
+  <meta name="twitter:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <span class="mark">NM</span>
+        Nolen Millington
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="/about/">About</a>
+        <a href="/client-stories/">Stories</a>
+        <a href="/projects/">Projects</a>
+        <a href="/reviews/" aria-current="page">Reviews</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/contact/">Contact</a>
+        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
+          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
+          Caterpillar mode
+        </button>
+        <a class="island-link" href="/island/">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
+          3D island view
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="subpage">
+    <section id="reviews">
+      <div class="wrap">
+        <p class="kicker">Reviews</p>
+        <h2>What clients say</h2>
+        <p class="muted reviews-intro">Approved client reviews appear here. New submissions stay private until I review them.</p>
+        <p class="notice reviews-config-notice" id="reviews-config-notice" hidden></p>
+        <div class="reviews-layout">
+          <div class="reviews-list" id="reviews-list">
+            <div class="review-empty" id="reviews-empty">
+              <h3>Be the first to leave a review</h3>
+              <p>No client reviews are published yet. If we worked together, send a note with the form. It will appear here after I approve it.</p>
+            </div>
+          </div>
+          <div class="review-form-card">
+            <h3>Leave a review</h3>
+            <p class="muted">If we worked together, you can send a review here. It will not appear on this site until I approve it.</p>
+            <form class="review-form" id="review-form" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="review-company-url">Leave this field empty</label>
+                <input type="text" id="review-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+              </div>
+              <div>
+                <label for="review-name">Name</label>
+                <input type="text" id="review-name" name="name" maxlength="80" minlength="2" autocomplete="name" required />
+              </div>
+              <div>
+                <label for="review-business">Business</label>
+                <input type="text" id="review-business" name="business" maxlength="120" minlength="2" autocomplete="organization" required />
+              </div>
+              <div>
+                <label for="review-website">Website <span class="faint">(optional)</span></label>
+                <input type="url" id="review-website" name="website" maxlength="200" inputmode="url" placeholder="https://" />
+              </div>
+              <fieldset class="rating-fieldset">
+                <legend>Star rating</legend>
+                <div class="rating-options">
+                  <label><input type="radio" name="rating" value="1" required /> 1</label>
+                  <label><input type="radio" name="rating" value="2" /> 2</label>
+                  <label><input type="radio" name="rating" value="3" /> 3</label>
+                  <label><input type="radio" name="rating" value="4" /> 4</label>
+                  <label><input type="radio" name="rating" value="5" /> 5</label>
+                </div>
+              </fieldset>
+              <div>
+                <label for="review-text">Review</label>
+                <textarea id="review-text" name="review_text" maxlength="1200" minlength="20" required></textarea>
+              </div>
+              <div class="consent-row">
+                <input type="checkbox" id="review-consent" name="consent_public" required />
+                <label for="review-consent">I agree that this review may be shown publicly on this website after it is approved.</label>
+              </div>
+              <p class="review-form-status" id="review-form-status" hidden role="status" aria-live="polite"></p>
+              <button class="btn btn-primary" type="submit">Send review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Nolen Millington</span>
+      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="/island/">3D island view</a></p>
+    </div>
+  </footer>
+  <canvas class="caterpillar-layer" id="caterpillar-canvas" hidden aria-hidden="true"></canvas>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/reviews-config.js"></script>
+  <script src="/assets/js/reviews.js"></script>
+  <script src="/assets/js/caterpillar.js"></script>
+</body>
+</html>

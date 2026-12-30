@@ -22,11 +22,13 @@ Project write-ups and sample sites live in this repository (`projects/`, `demos/
 
 Freelance work is shown on this site. The contact email is nolenmillington9@gmail.com.
 
-The Annie's List Florida Keys client story lives at [`/case-studies/annies-list-florida-keys/`](https://nolen-millington-portfolio.vercel.app/case-studies/annies-list-florida-keys/). Do not merge or publish that page until Annie has approved the case study copy.
+The Annie's List Florida Keys client story lives at [`/case-studies/annies-list-florida-keys/`](https://nolen-millington-portfolio.vercel.app/case-studies/annies-list-florida-keys/).
+
+The site uses separate pages for About, Client Stories, Projects, Reviews, Pricing, and Contact. Old homepage links such as `/#reviews` forward to the matching page.
 
 ## Client reviews
 
-The homepage Reviews section shows approved client notes and a Leave a review form. The site is static, so every visitor submission is stored as pending and stays off the public page until it is approved.
+The Reviews page at [`/reviews/`](https://nolen-millington-portfolio.vercel.app/reviews/) shows approved client notes and a Leave a review form. The site is static, so every visitor submission is stored as pending and stays off the public page until it is approved.
 
 1. Create a free Supabase project.
 2. In the SQL editor, run [`supabase/reviews.sql`](supabase/reviews.sql). That creates the `reviews` table with `approved` defaulting to `false`, plus row level security: anonymous visitors may insert a pending review and may read only rows where `approved = true`.
