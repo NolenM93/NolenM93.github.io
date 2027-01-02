@@ -352,7 +352,7 @@ section[id],
 }
 
 .hero h1 {
-  max-width: 14ch;
+  max-width: 16ch;
 }
 
 .trust-row {
@@ -1140,6 +1140,97 @@ html.is-game-open .site-header {
   color: var(--muted);
 }
 
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.service-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.25rem 1.3rem 1.35rem;
+  box-shadow: var(--shadow);
+}
+
+.service-card h2,
+.service-card h3 {
+  margin: 0 0 0.8rem;
+}
+
+.service-card p {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+}
+
+.service-card p:last-child {
+  margin-bottom: 0;
+}
+
+.service-card strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.result-quote {
+  margin-top: 1.2rem;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.next-steps {
+  margin: 1.2rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.next-steps li + li {
+  margin-top: 0.55rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.2rem;
+}
+
+.contact-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.contact-form .btn {
+  justify-self: start;
+  margin-top: 0.3rem;
+}
+
 .reviews-intro {
   max-width: 42rem;
 }
@@ -1334,7 +1425,8 @@ html.is-game-open .site-header {
   .teaser-grid,
   .work-grid,
   .pipeline,
-  .feature-grid {
+  .feature-grid,
+  .service-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -1384,7 +1476,9 @@ html.is-game-open .site-header {
   .story-feature,
   .reviews-layout,
   .quote-pair,
-  .case-meta {
+  .case-meta,
+  .service-grid,
+  .contact-layout {
     grid-template-columns: 1fr;
   }
 

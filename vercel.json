@@ -9,6 +9,11 @@
       "source": "/pricing/",
       "destination": "/contact/",
       "permanent": true
+    },
+    {
+      "source": "/projects/excelerated.html",
+      "destination": "/projects/",
+      "permanent": true
     }
   ]
 }
