@@ -24,7 +24,7 @@ Freelance work is shown on this site. The contact email is nolenmillington9@gmai
 
 The Annie's List Florida Keys client story lives at [`/case-studies/annies-list-florida-keys/`](https://nolen-millington-portfolio.vercel.app/case-studies/annies-list-florida-keys/).
 
-The site uses separate pages for About, Client Stories, Projects, Reviews, and Contact. Old homepage links such as `/#reviews` forward to the matching page. Old `/pricing/` and `/#pricing` links go to `/contact/`.
+The site uses separate pages for About, Process, Client Stories, Projects, Reviews, and Contact. Old homepage links such as `/#reviews` forward to the matching page. Old `/pricing/` and `/#pricing` links go to `/contact/`.
 
 ## Client reviews
 

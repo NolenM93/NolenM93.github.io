@@ -15,7 +15,7 @@
   <link rel="icon" href="../assets/favicons/nm.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/site.css" />
 </head>
 <body>
@@ -28,19 +28,12 @@
       </a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav class="nav-links" id="nav-links">
-        <a href="/about/">About</a>
+        <a href="/services/">Services</a>
         <a href="/client-stories/">Stories</a>
-        <a href="/projects/" aria-current="page">Projects</a>
         <a href="/reviews/">Reviews</a>
+        <a href="/about/">About</a>
+        <a href="/projects/" aria-current="page">Engineering</a>
         <a href="/contact/">Contact</a>
-        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
-          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
-          Caterpillar mode
-        </button>
-        <a class="island-link" href="/island/">
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
-          3D island view
-        </a>
       </nav>
     </div>
   </header>
@@ -63,7 +56,16 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>Nolen Millington</span>
-      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="/island/">3D island view</a></p>
+      <div class="footer-extras">
+        <a href="/contact/">Tell me what you need</a>
+        <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a>
+        <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a>
+        <a class="footer-island" href="/island/">Island view</a>
+        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
+          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
+          Caterpillar
+        </button>
+      </div>
     </div>
   </footer>
   <canvas class="caterpillar-layer" id="caterpillar-canvas" hidden aria-hidden="true"></canvas>

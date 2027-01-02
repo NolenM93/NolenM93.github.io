@@ -8,26 +8,26 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nolen Millington | Freelance Full-Stack Web Developer</title>
-  <meta name="description" content="Nolen Millington is an independent freelance full-stack web developer. See client stories, selected work, and reviews for custom websites, booking tools, and mobile apps." />
+  <title>Nolen Millington | Technology for small businesses</title>
+  <meta name="description" content="Nolen Millington helps small businesses simplify operations, reduce technical stress, and build reliable software. Tell him what you need." />
   <meta name="theme-color" content="#0b1016" />
   <link rel="icon" href="/assets/favicons/nm.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://nolen-millington-portfolio.vercel.app/" />
-  <meta property="og:title" content="Nolen Millington | Freelance Full-Stack Web Developer" />
-  <meta property="og:description" content="Nolen Millington is an independent freelance full-stack web developer. Custom websites, booking tools, and mobile apps." />
+  <meta property="og:title" content="Nolen Millington | Technology for small businesses" />
+  <meta property="og:description" content="Technology that takes work off your plate. Reliable software, clearer operations, and less technical stress for small businesses." />
   <meta property="og:url" content="https://nolen-millington-portfolio.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Nolen Millington, freelance full-stack web developer" />
+  <meta property="og:image:alt" content="Nolen Millington, software developer" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nolen Millington | Freelance Full-Stack Web Developer" />
-  <meta name="twitter:description" content="Nolen Millington is an independent freelance full-stack web developer. Custom websites, booking tools, and mobile apps." />
+  <meta name="twitter:title" content="Nolen Millington | Technology for small businesses" />
+  <meta name="twitter:description" content="Technology that takes work off your plate. Reliable software, clearer operations, and less technical stress for small businesses." />
   <meta name="twitter:image" content="https://nolen-millington-portfolio.vercel.app/assets/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script>
     (function () {
@@ -37,9 +37,11 @@
         work: "/projects/",
         reviews: "/reviews/",
         pricing: "/contact/",
+        process: "/process/",
         skills: "/about/#skills",
         more: "/projects/#more",
-        contact: "/contact/"
+        contact: "/contact/",
+        services: "/services/"
       };
       function forward() {
         var id = (location.hash || "").replace(/^#/, "");
@@ -55,11 +57,11 @@
     "@type": "Person",
     "@id": "https://nolen-millington-portfolio.vercel.app/#nolen",
     "name": "Nolen Millington",
-    "jobTitle": "Freelance Full-Stack Web Developer",
+    "jobTitle": "Software Developer",
     "url": "https://nolen-millington-portfolio.vercel.app/",
     "image": "https://nolen-millington-portfolio.vercel.app/assets/images/nolen.png",
     "email": "nolenmillington9@gmail.com",
-    "description": "Independent freelance full-stack web developer. Custom websites, booking tools, and mobile apps.",
+    "description": "Helps small businesses simplify operations, reduce technical stress, and build reliable software.",
     "sameAs": [
       "https://github.com/NolenM93",
       "https://www.linkedin.com/in/nolen-millington"
@@ -77,207 +79,219 @@
       </a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav class="nav-links" id="nav-links">
-        <a href="/about/">About</a>
+        <a href="/services/">Services</a>
         <a href="/client-stories/">Stories</a>
-        <a href="/projects/">Projects</a>
         <a href="/reviews/">Reviews</a>
+        <a href="/about/">About</a>
+        <a href="/projects/">Engineering</a>
         <a href="/contact/">Contact</a>
-        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
-          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
-          Caterpillar mode
-        </button>
-        <a class="island-link" href="/island/">
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
-          3D island view
-        </a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="kicker">Freelance full-stack web developer</p>
-          <h1>Software you can open and use.</h1>
-          <p class="lede">I'm Nolen Millington, an independent freelance full-stack web developer. I build custom websites, booking tools, and mobile apps. On this site you'll find examples of that work.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="/projects/">See the work</a>
-            <a class="btn btn-ghost" href="https://github.com/NolenM93" target="_blank" rel="noreferrer">GitHub</a>
-          </div>
+      <div class="wrap hero-copy">
+        <p class="kicker">For small business owners</p>
+        <h1>Technology that takes work off your plate.</h1>
+        <p class="lede">I help small businesses simplify operations, reduce technical stress, and build reliable software. You stay focused on the business. I handle the technical work and keep you in the loop.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contact/">Tell me what you need</a>
+          <a class="btn btn-ghost" href="#results">See a client result</a>
         </div>
-        <div class="hero-scene" id="hero-scene">
-          <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-          <svg class="hero-static" viewBox="0 0 800 480" role="img" aria-label="Still frame of a retro arcade space battle">
-            <g fill="#9ab0c8" opacity="0.55">
-              <circle cx="80" cy="40" r="1.2" />
-              <circle cx="210" cy="88" r="1" />
-              <circle cx="340" cy="36" r="1.4" />
-              <circle cx="520" cy="70" r="1" />
-              <circle cx="610" cy="88" r="1" />
-              <circle cx="700" cy="36" r="1.4" />
-              <circle cx="760" cy="140" r="1" />
-              <circle cx="120" cy="160" r="1" />
-              <circle cx="480" cy="160" r="1" />
-              <circle cx="670" cy="210" r="1.2" />
-              <circle cx="790" cy="260" r="1" />
-              <circle cx="90" cy="300" r="1.1" />
-              <circle cx="540" cy="300" r="1.1" />
-              <circle cx="730" cy="340" r="1" />
-              <circle cx="180" cy="400" r="1.3" />
-              <circle cx="500" cy="400" r="1.3" />
-              <circle cx="640" cy="430" r="1" />
-            </g>
-            <g fill="#ff9b6a">
-              <polygon points="257,116 248,128 257,124 266,128" />
-              <polygon points="337,108 328,120 337,116 346,120" />
-              <polygon points="417,116 408,128 417,124 426,128" />
-              <polygon points="497,108 488,120 497,116 506,120" />
-            </g>
-            <g fill="#22d3ee">
-              <polygon points="239,160 228,176 239,170 250,176" />
-              <polygon points="339,152 328,168 339,162 350,168" />
-              <polygon points="439,160 428,176 439,170 450,176" />
-              <polygon points="539,152 528,168 539,162 550,168" />
-            </g>
-            <rect x="418" y="200" width="2" height="16" fill="#ff9b6a" />
-            <rect x="508" y="248" width="2" height="18" fill="#a5f3fc" />
-            <rect x="338" y="300" width="2" height="18" fill="#a5f3fc" />
-            <polygon points="400,388 388,416 400,408 412,416" fill="#22d3ee" />
-          </svg>
-          <div class="hero-scene-hud" aria-hidden="true">
-            <span>Nolen Millington</span>
-            <span data-hud-status>Select a ship</span>
-          </div>
-          <div class="scene-nodes" id="scene-nodes">
-            <button type="button" class="scene-node-btn" data-node="sites">
-              <span class="scene-node-label">Sites</span>
-            </button>
-            <button type="button" class="scene-node-btn" data-node="apps">
-              <span class="scene-node-label">Apps</span>
-            </button>
-            <button type="button" class="scene-node-btn" data-node="games">
-              <span class="scene-node-label">Games</span>
-            </button>
-            <button type="button" class="scene-node-btn" data-node="code">
-              <span class="scene-node-label">Code</span>
-            </button>
-          </div>
-          <div class="node-card" id="node-card" hidden>
-            <p class="node-card-kicker" id="node-card-kicker"></p>
-            <p class="node-card-copy" id="node-card-copy"></p>
-            <div class="node-card-row">
-              <a class="node-card-link" id="node-card-link" href="/projects/">See the work</a>
-              <button type="button" class="node-card-close" id="node-card-close">Close</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="wrap play-arrow-wrap">
-        <button class="play-arrow" id="play-game-btn" type="button" aria-label="Play the space game" aria-expanded="false" aria-controls="space-game">
-          <span class="play-arrow-glyph" aria-hidden="true"></span>
-          <span class="play-arrow-text">Play the space game</span>
-        </button>
+        <ul class="trust-row">
+          <li>Plain language updates</li>
+          <li>You approve what goes live</li>
+          <li>Support after launch</li>
+        </ul>
       </div>
     </section>
 
-    <section class="space-game" id="space-game" aria-hidden="true">
-      <div class="space-game-clip" id="space-game-clip">
-        <div class="wrap">
-          <div class="space-game-frame">
-            <div class="space-game-hud">
-              <span>Score <b data-game-score>0</b></span>
-              <span>High <b data-game-high>0</b></span>
-              <span>Lives <b data-game-lives>3</b></span>
-              <span>Level <b data-game-level>-</b></span>
-              <div class="space-game-hud-actions">
-                <button class="btn btn-ghost" id="game-restart" type="button">Restart</button>
-                <button class="btn btn-primary" id="game-close" type="button">Close</button>
-              </div>
-            </div>
-            <div class="space-game-stage">
-              <canvas id="game-canvas" tabindex="0" aria-label="Space battle game"></canvas>
-              <div class="space-game-overlay" id="game-overlay" hidden>
-                <div class="space-game-intro" id="game-intro">
-                  <div class="space-game-panel">
-                    <p class="space-game-title" id="game-title-card">Space Battle</p>
-                    <div id="game-choose" hidden>
-                      <p class="space-game-sub">Choose difficulty</p>
-                      <div class="space-game-diffs">
-                        <button class="btn btn-ghost" type="button" data-diff="easy">Easy</button>
-                        <button class="btn btn-primary" type="button" data-diff="medium">Medium</button>
-                        <button class="btn btn-ghost" type="button" data-diff="hard">Hard</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="space-game-over" id="game-over" hidden>
-                  <div class="space-game-panel">
-                    <p class="space-game-title">Ship down</p>
-                    <p class="space-game-note">Score <strong id="game-over-score">0</strong>. High <strong id="game-over-high">0</strong></p>
-                    <div class="space-game-diffs">
-                      <button class="btn btn-primary" type="button" id="game-over-restart">Restart</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="space-game-touch" id="game-touch">
-              <button type="button" data-touch="left" aria-label="Move left">Left</button>
-              <button type="button" data-touch="fire" aria-label="Fire">Fire</button>
-              <button type="button" data-touch="right" aria-label="Move right">Right</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-intro" id="intro">
+    <section id="results">
       <div class="wrap">
-        <p class="kicker">About</p>
-        <h2>Nolen Millington</h2>
-        <p class="lede">I'm an independent freelance full-stack web developer. I build websites, booking tools, and mobile apps that people can actually use, then host them and keep them running.</p>
-        <div class="teaser-grid">
-          <a class="teaser-card" href="/client-stories/">
-            <p class="kicker">Stories</p>
-            <h3>Featured work with a real client</h3>
-            <p>Client stories from real engagements.</p>
+        <div class="section-head">
+          <p class="kicker">Client results</p>
+          <h2>The technical weight came off Annie's plate.</h2>
+          <p>Annie's List Florida Keys is a boat rental and concierge business. Annie has spent 15 years building a trusted local name, backed by a 4.9-star Google rating and more than 200 reviews.</p>
+        </div>
+        <article class="story-feature">
+          <a class="story-feature-media" href="/case-studies/annies-list-florida-keys/">
+            <img src="/assets/images/case-studies/annies-list-florida-keys-preview.jpg" alt="Clear turquoise water and a rocky shoreline in the Florida Keys" width="1280" height="720" />
           </a>
+          <div class="story-feature-body">
+            <div class="skills"><span class="tag tag-live">Client case study</span></div>
+            <h3>Annie's List Florida Keys</h3>
+            <p class="meta">November 9 to December 27, 2026</p>
+            <p>When we started, Annie was carrying two websites, two Google Business Profiles, a canceled legacy ad account, and years of tech headaches. She needed someone to take that burden off her plate and protect the reputation she had spent 15 years earning.</p>
+            <p>Four days in, after her first report, she wrote that a sense of peace had come over her and that she was not worrying. After a cold stretch, she reported that the phone was ringing again. Annie's List logged its first online booking 12 days after the new search ads launched.</p>
+            <blockquote class="quote-block quote-block-sm">
+              <p>"I cannot thank you enough Nolen and honestly, there is a sense of peace that has been brought upon me! Not worrying!"</p>
+              <footer>Annie, owner of Annie's List Florida Keys</footer>
+            </blockquote>
+            <div class="card-links">
+              <a href="/case-studies/annies-list-florida-keys/">Read the case study</a>
+              <a href="https://annies-list.com" target="_blank" rel="noreferrer">Visit annies-list.com</a>
+            </div>
+          </div>
+        </article>
+        <blockquote class="quote-block result-quote">
+          <p>"From the beginning Nolen has been on point, very honest and always making the best decisions for my business after I have approved! He definitely knows what he is doing and took so much worry off my shoulders getting the job done while keeping me in the loop the entire time! Honestly  working with him has been an absolute pleasure! I highly recommend him and 10stars for Nolen if I could! Thank you for everything!"</p>
+          <footer>Annie, Annie's List</footer>
+        </blockquote>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contact/">Tell me what you need</a>
+          <a class="btn btn-ghost" href="/client-stories/">More client stories</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Services</p>
+          <h2>Help organized around the result you need.</h2>
+          <p>Each service is about what you get and who it is for. The technical details can wait until we talk.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <h3>Website health checks and optimization</h3>
+            <p><strong>What you get.</strong> A clear look at what is working, what is broken, and what to fix first, including the pages and buttons customers actually use.</p>
+            <p><strong>Who it is for.</strong> Owners whose site feels unfinished, hard to update, or hard to trust.</p>
+          </article>
+          <article class="service-card">
+            <h3>Custom websites, booking systems, and business applications</h3>
+            <p><strong>What you get.</strong> A site or tool built around how the business actually runs, so customers can find you, book, or finish the task without extra back and forth.</p>
+            <p><strong>Who it is for.</strong> Small businesses that need a reliable website, a booking flow, or a practical business application.</p>
+          </article>
+          <article class="service-card">
+            <h3>SEO, analytics, and online visibility</h3>
+            <p><strong>What you get.</strong> Search setup, Google Business Profile care, analytics, and ads work handled in plain language, with updates you can follow.</p>
+            <p><strong>Who it is for.</strong> Owners who want to be found online and want someone else to carry the technical side.</p>
+          </article>
+          <article class="service-card">
+            <h3>Ongoing maintenance and technical support</h3>
+            <p><strong>What you get.</strong> Fixes, updates, and a person to contact when something breaks, so the technical load stays off your plate.</p>
+            <p><strong>Who it is for.</strong> Businesses that already have a site or tools and want them kept running.</p>
+          </article>
+        </div>
+        <div class="actions" style="margin-top:1.4rem">
+          <a class="btn btn-primary" href="/contact/">Tell me what you need</a>
+          <a class="btn btn-ghost" href="/services/">See the services page</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="industry">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Industry experience</p>
+          <h2>Hospitality experience, used for the businesses that need it.</h2>
+          <p>I have worked in resort and restaurant hospitality, in banquet service, restaurant serving, and bartending. That firsthand experience is useful for restaurants, resorts, vacation rentals, and tourism businesses. I also work with all kinds of small businesses.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Engineering work</p>
+          <h2>For the technical folks.</h2>
+          <p>The client pages above are the main path. If you want the builds, repositories, and delivery process, they are collected here.</p>
+        </div>
+        <div class="teaser-grid">
           <a class="teaser-card" href="/projects/">
             <p class="kicker">Projects</p>
-            <h3>Examples of my work</h3>
-            <p>Selected work and other public repositories.</p>
+            <h3>Technical projects and GitHub repos</h3>
+            <p>Live apps, demos, and public repositories, each with the stack, the role, and a link to open it.</p>
           </a>
-          <a class="teaser-card" href="/reviews/">
-            <p class="kicker">Reviews</p>
-            <h3>What clients say</h3>
-            <p>Approved client reviews, plus a form to leave a review.</p>
+          <a class="teaser-card" href="/process/">
+            <p class="kicker">Process</p>
+            <h3>How the engineering work is done</h3>
+            <p>Planning, AI-assisted development, pull requests, checks, previews, and production release.</p>
           </a>
-          <a class="teaser-card" href="/about/">
-            <p class="kicker">About</p>
-            <h3>About and skills</h3>
-            <p>Background, client work, and tools from the public repos.</p>
-          </a>
-          <a class="teaser-card" href="/contact/">
-            <p class="kicker">Contact</p>
-            <h3>Say hello</h3>
-            <p>Email is the best place to start.</p>
+          <a class="teaser-card" href="/island/">
+            <p class="kicker">Extras</p>
+            <h3>Island view, space game, and caterpillar</h3>
+            <p>Optional extras stay available from the footer and the island page. They are not part of the client pitch.</p>
           </a>
         </div>
       </div>
     </section>
   </main>
 
+  <section class="space-game" id="space-game" aria-hidden="true">
+    <div class="space-game-clip" id="space-game-clip">
+      <div class="wrap">
+        <div class="space-game-frame">
+          <div class="space-game-hud">
+            <span>Score <b data-game-score>0</b></span>
+            <span>High <b data-game-high>0</b></span>
+            <span>Lives <b data-game-lives>3</b></span>
+            <span>Level <b data-game-level>-</b></span>
+            <div class="space-game-hud-actions">
+              <button class="btn btn-ghost" id="game-restart" type="button">Restart</button>
+              <button class="btn btn-primary" id="game-close" type="button">Close</button>
+            </div>
+          </div>
+          <div class="space-game-stage">
+            <canvas id="game-canvas" tabindex="0" aria-label="Space battle game"></canvas>
+            <div class="space-game-overlay" id="game-overlay" hidden>
+              <div class="space-game-intro" id="game-intro">
+                <div class="space-game-panel">
+                  <p class="space-game-title" id="game-title-card">Space Battle</p>
+                  <div id="game-choose" hidden>
+                    <p class="space-game-sub">Choose difficulty</p>
+                    <div class="space-game-diffs">
+                      <button class="btn btn-ghost" type="button" data-diff="easy">Easy</button>
+                      <button class="btn btn-primary" type="button" data-diff="medium">Medium</button>
+                      <button class="btn btn-ghost" type="button" data-diff="hard">Hard</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="space-game-over" id="game-over" hidden>
+                <div class="space-game-panel">
+                  <p class="space-game-title">Ship down</p>
+                  <p class="space-game-note">Score <strong id="game-over-score">0</strong>. High <strong id="game-over-high">0</strong></p>
+                  <div class="space-game-diffs">
+                    <button class="btn btn-primary" type="button" id="game-over-restart">Restart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-game-touch" id="game-touch">
+            <button type="button" data-touch="left" aria-label="Move left">Left</button>
+            <button type="button" data-touch="fire" aria-label="Fire">Fire</button>
+            <button type="button" data-touch="right" aria-label="Move right">Right</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>Nolen Millington</span>
-      <p>&copy; 2026 · <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a> · <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a> · <a class="footer-island" href="/island/">3D island view</a></p>
+      <div class="footer-extras">
+        <a href="/contact/">Tell me what you need</a>
+        <a href="mailto:nolenmillington9@gmail.com">nolenmillington9@gmail.com</a>
+        <a href="https://github.com/NolenM93/NolenM93.github.io">Source</a>
+        <a class="footer-island" href="/island/">Island view</a>
+        <button class="caterpillar-toggle" id="caterpillar-toggle" type="button" aria-pressed="false">
+          <span class="caterpillar-toggle-dot" aria-hidden="true"></span>
+          Caterpillar
+        </button>
+        <button class="play-arrow" id="play-game-btn" type="button" aria-label="Play the space game" aria-expanded="false" aria-controls="space-game">
+          <span class="play-arrow-glyph" aria-hidden="true"></span>
+          <span class="play-arrow-text">Space game</span>
+        </button>
+      </div>
     </div>
   </footer>
   <canvas class="caterpillar-layer" id="caterpillar-canvas" hidden aria-hidden="true"></canvas>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/pixel-ships.js"></script>
-  <script src="/assets/js/hero-scene.js"></script>
   <script src="/assets/js/space-game.js"></script>
   <script src="/assets/js/caterpillar.js"></script>
 </body>

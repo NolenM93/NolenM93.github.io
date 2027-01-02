@@ -7,7 +7,7 @@
   --teal: #2c7f86;
   --teal-ink: #1d6268;
   --line: rgba(42, 34, 53, 0.12);
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "Manrope", "Segoe UI", sans-serif;
   --hand: "Caveat", "Segoe Script", cursive;
 }
 * { box-sizing: border-box; }
